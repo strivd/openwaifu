@@ -2,6 +2,18 @@
 
 OpenWaifu connects your iPhone or Android phone to one or more OpenClaw hosts over Iroh. Each host has its own page, conversation and local display preferences. OpenClaw supplies the agent, model, memory, tools and permissions.
 
+## Quick start
+
+On the computer running OpenClaw, use Node.js 24 or newer and run
+
+```sh
+npx openwaifu install
+```
+
+Follow the prompts to install the [OpenWaifu launcher](https://www.npmjs.com/package/openwaifu) and register the plugin. Running `npx openwaifu` on its own shows the available commands. On an existing Gateway, run `openwaifu pair` to display a QR code.
+
+Visit [OpenWaifu](https://openwaifu.app/) or [Open Husbando](https://openhusbando.app/) to see both characters. Both sites use the same app and plugin.
+
 ## Before building the phone app
 
 The repository includes Hiyori and Ren, the six abstract avatars, eight spoken introductions and both voice presets. Follow the [NeuTTS setup](mobile/README.md#native-speech-setup) once on the build computer. Native sync verifies and copies the model weights and language data into the app so the phone can speak offline.
@@ -10,7 +22,7 @@ A fresh launcher install sets the Gateway’s hosted relay. A phone built withou
 
 ## First run
 
-1. [Install the OpenClaw channel](plugin/README.md#build-and-install) on the computer running your Gateway. Once published, run `npx openwaifu install`. For private builds, use the matching archive or build from source. Start the Gateway if it is stopped.
+1. Complete the quick start above or [install from source](plugin/README.md#from-source). Use the same account and profile as your Gateway. Start the Gateway if it is stopped.
 2. [Build the phone app](mobile/README.md). On **Add OpenClaw**, swipe the avatar or use the arrows to choose one. The picker starts on the first unused avatar. You can reuse any avatar. For abstract designs, choose **Original**, **Reduced** or **Outline** at the top.
 3. Choose **New install** or **Already installed** and copy the command to your computer. If your agent ID differs from the suggested name, substitute your ID. Run `openwaifu pair` to select an agent or `openwaifu pair alice` to pair a specific agent. If the ID is missing, confirm creation in the terminal. Tap **Scan QR code** and scan the entire code. Keep it private. It grants access to the selected agent and can only be used once.
 4. Swipe up on the main screen to add another computer. Each connection keeps its position. An empty pairing page always follows the last connection. Use the arrows or plus button to navigate without swiping.

@@ -82,7 +82,8 @@ for (const [entry, width, initial] of [
     await button('Ren').click()
     await checkChoice('Ren')
 
-    await button('npm').click()
+    assert.equal(await button('npm').getAttribute('aria-pressed'), 'true')
+    assert.equal(await button('Copy npm install command').isVisible(), true)
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
     await button('Copy npm install command').click()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'npx openwaifu install')

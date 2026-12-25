@@ -258,12 +258,12 @@
                 Terminal
               </span>
               <div class="switch" hidden role="group" aria-label="Plugin install method">
-                <button type="button" data-method="source" aria-pressed="true">Source</button>
-                <button type="button" data-method="npm" aria-pressed="false">npm</button>
+                <button type="button" data-method="npm" aria-pressed="true">npm</button>
+                <button type="button" data-method="source" aria-pressed="false">Source</button>
               </div>
             </div>
             <div class="install-path" aria-live="polite">
-              <div data-instructions="source">
+              <div data-instructions="source" hidden>
                 <p>
                   On macOS or Linux, start in the repository root with Node.js 24, npm and stable Rust.
                   For Windows, follow the <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#from-source">PowerShell instructions</a>.
@@ -282,11 +282,11 @@ openclaw plugins install "$dir/$pkg"</code>
                   <span role="status"></span>
                 </div>
               </div>
-              <div data-instructions="npm" hidden>
+              <div data-instructions="npm">
                 <p>
-                  Use Node.js 24 or later. If your registry lacks the
-                  <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#npm-launcher">official OpenWaifu packages</a>,
-                  choose Source. Run <code>npx openwaifu</code> for help.
+                  Use Node.js 24 or later. The <a href="https://www.npmjs.com/package/openwaifu">npm installer</a>
+                  sets up the plugin and keeps the OpenWaifu command on your computer.
+                  Run <code>npx openwaifu</code> for help.
                 </p>
                 <div class="cmd">
                   <code>npx openwaifu install</code>
