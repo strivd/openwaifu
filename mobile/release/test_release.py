@@ -1,6 +1,6 @@
 """Only generated fixtures. These tests never import a signing identity."""
 import base64
-from datetime import datetime, timedelta
+from datetime import datetime, timezone, timedelta
 import json
 import os
 from pathlib import Path
@@ -63,10 +63,10 @@ class ReleaseTests(unittest.TestCase):
                'com.apple.security.application-groups': [GROUP], 'aps-environment': 'production',
                'com.apple.developer.usernotifications.communication': True, 'beta-reports-active': True}
         profile = {'TeamIdentifier': [team], 'UUID': uuid, 'Entitlements': ent,
-                   'ExpirationDate': datetime.utcnow() + timedelta(days=1)}
+                   'ExpirationDate': datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(days=1)}
         self.assertEqual(profile_settings(profile, APP_ID), (team, uuid))
         for key, invalid in [('ProvisionedDevices', ['device']), ('ProvisionsAllDevices', True),
-                             ('ExpirationDate', datetime.utcnow() - timedelta(days=1))]:
+                             ('ExpirationDate', datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=1))]:
             with self.assertRaises(SystemExit):
                 profile_settings({**profile, key: invalid}, APP_ID)
         for key, invalid in [('aps-environment', 'development'), ('get-task-allow', True),

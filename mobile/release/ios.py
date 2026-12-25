@@ -1,5 +1,5 @@
 """Archive and export for TestFlight or App Store Connect on a fresh GitHub macOS runner."""
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -27,7 +27,7 @@ def check_entitlements(ent, bundle, team):
 
 def profile_settings(profile, bundle):
     require('ProvisionedDevices' not in profile and not profile.get('ProvisionsAllDevices')
-            and profile['ExpirationDate'] > datetime.utcnow()
+            and profile['ExpirationDate'] > datetime.now(timezone.utc).replace(tzinfo=None)
             and profile['Entitlements'].get('beta-reports-active') is True,
             'Expected an unexpired App Store Connect profile for ' + bundle)
     team = profile['TeamIdentifier'][0]
