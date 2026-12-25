@@ -32,7 +32,7 @@
     "vue-router": "4.6.5"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.7.1",
+    "@capacitor/cli": "9.2.0",
     "@proj-airi/unplugin-live2d-sdk": "0.1.7",
     "@types/node": "24.19.5",
     "@types/qrcode": "1.5.6",
