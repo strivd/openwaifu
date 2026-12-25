@@ -29,7 +29,7 @@ npm run preview
 
 The build checks the files in `dist/`, including the font licenses, links to local assets and the paths used for the animated portraits and demo clips. The browser tests intercept all requests and load the same built files under both domains, their `www` aliases and the Pages project path. They check the first portrait with the JavaScript bundle delayed, manual switching and the copy buttons. They do not run the displayed commands.
 
-Vite uses a [relative base](https://vite.dev/guide/build.html#relative-base) so the same build works on a project page and a custom domain. Keep links to public files in `data-loop`, `data-video` and screenshot anchors relative to the HTML document. Vite leaves those attributes unchanged.
+Vite uses a [relative base](https://vite.dev/guide/build.html#relative-base) so the same build works on a project page and a custom domain. Keep portrait loops in `data-loop` relative to the HTML document. Tour links in `href` and `data-video` start with `./screens/` so Vite gives updated media a fresh URL.
 
 ## GitHub Pages
 
@@ -51,6 +51,6 @@ Use `?companion=ren` or `?companion=hiyori` to override the initial selection, i
 
 ## Site assets
 
-[public/assets](public/assets/) contains the rendered Hiyori and Ren portraits, icons, screenshots and silent demo clips. The app tour uses sample conversations and a simulated camera feed. The mobile app includes the character rigs and voice presets. The Pages deployment includes only the built website.
+[public/assets](public/assets/) contains the rendered Hiyori and Ren portraits and icons. [screens](screens/) contains the screenshots and silent demo clips. The app tour uses sample conversations and a simulated camera feed. The mobile app includes the character rigs and voice presets. The Pages deployment includes only the built website.
 
 The [project notices](../NOTICE.md) and [character notes](../Assets/Avatars/README.md) cover the artwork, characters and branding. The local fonts ship with the [Barlow](public/fonts/barlow-license.txt) and [Plus Jakarta Sans](public/fonts/jakarta-license.txt) licenses. Keep private recordings, model exports, credentials and source artwork out of `public/`. Vite copies this directory into the published site.

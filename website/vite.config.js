@@ -9,6 +9,12 @@ export default defineConfig({
   // Use the app's icon for the header, footer and favicon on every build.
   server: { fs: { allow: [import.meta.dirname, appIcon] } },
   build: { assetsInlineLimit: 0 },
+  // Fingerprint the tour links too, so an older clip can't cover a new still.
+  html: {
+    additionalAssetSources: {
+      a: { srcAttributes: ['href', 'data-video'], filter: ({ value }) => value.startsWith('./screens/') },
+    },
+  },
   plugins: [{
     name: 'local-app-icon',
     apply: 'serve',

@@ -34,7 +34,7 @@ const inputs = new Map()
 const speechFiles = new Map()
 const staged = new Map()
 const runtime = /\.(moc3|model3\.json|motion3\.json|exp3\.json|physics3\.json|pose3\.json|userdata3\.json|cdi3\.json)$/i
-const webMedia = /^website\/public\/(?:assets\/(?:screens\/)?[\w-]+\.(?:avif|webp|mp4)|fonts\/[\w-]+\.woff2)$/
+const webMedia = /^website\/(?:public\/assets\/[\w-]+\.(?:avif|webp)|screens\/(?:hiyori|ren|chat)\.(?:webp|mp4)|public\/fonts\/[\w-]+\.woff2)$/
 const speechAsset = /^mobile\/(?:src\/voices\/(?:[\w-]+-preview\.wav|levels\.json|introductions\.json)|native\/speech\/(?:Hiyori|Ren)\.(?:mtv|txt))$/
 
 function checkBundle() {

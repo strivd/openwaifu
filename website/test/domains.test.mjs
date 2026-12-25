@@ -28,7 +28,12 @@ test('both domains serve only the public Pages build and forward video ranges', 
     }
   }
   const get = (path, opts) => site.fetch(new Request('https://openwaifu.app/' + path, opts))
-  assert.equal((await get('assets/screens/ren.mp4', { headers: { Range: 'bytes=0-99' } })).status, 206)
+  const videos = files.filter(file => file.endsWith('.mp4'))
+  assert.equal(videos.length, 3)
+  for (const video of videos) {
+    assert.match(video, /^assets\/(?:hiyori|ren|chat)-[\w-]+\.mp4$/)
+    assert.equal((await get(video, { headers: { Range: 'bytes=0-99' } })).status, 206)
+  }
   assert.equal((await get('', { method: 'HEAD' })).status, 200)
   assert.equal((await get('', { method: 'POST' })).status, 405)
   for (const path of ['//other.example/', 'assets/%2foutside.js', 'assets/../README.md', '.git/config'])
