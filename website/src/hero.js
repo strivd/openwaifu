@@ -93,7 +93,7 @@ const sensor = new Parallax()
 const supportsTilt =
   !!window.DeviceOrientationEvent &&
   (navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches || 'ontouchstart' in window)
-let choice = get('[data-select][aria-pressed=true]').dataset.select
+let choice = document.body.dataset.skin === 'moonrise' ? 'ren' : 'hiyori'
 let visible = true
 let enabled = !preference.matches && !navigator.connection?.saveData
 let running = false
@@ -151,13 +151,20 @@ function drawStars() {
 }
 drawStars()
 
+function updateIdentity() {
+  const title = choice === 'ren' ? 'Open Husbando' : 'OpenWaifu'
+  document.title = title
+  for (const label of document.querySelectorAll('[data-brand]')) label.textContent = title
+  for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.select === choice)
+}
+updateIdentity()
+
 // An interrupted switch always settles on the last chosen character first.
 let finishSwitch = () => {}
 function select(name) {
   if (name === choice) return
   finishSwitch()
   const ren = name === 'ren'
-  const title = ren ? 'Open Husbando' : 'OpenWaifu'
   const sign = ren ? 1 : -1
   const identity = document.body
   const outgoing = get('[data-person="' + choice + '"]')
@@ -171,11 +178,7 @@ function select(name) {
   choice = name
   identity.dataset.skin = ren ? 'moonrise' : 'carbon'
   const newSky = get('[data-sky="' + identity.dataset.skin + '"]')
-  document.title = title
-  get('h1 .sr').textContent = title
-  for (const button of buttons) button.setAttribute('aria-pressed', button === newButton)
-  incoming.hidden = false
-  newWord.classList.remove('inactive')
+  updateIdentity()
   // Retain the outgoing live frame until the portrait has faded.
   activePortrait = null
   playPortrait()
@@ -187,17 +190,15 @@ function select(name) {
   }
   const finish = () => {
     for (const move of moves) move.cancel()
-    oldSky.style.removeProperty('display')
+    for (const layer of [oldSky, outgoing, oldWord]) layer.style.removeProperty('display')
     outgoing.classList.remove('playing')
     outgoing.querySelector('.loop')?.remove()
-    outgoing.hidden = true
-    oldWord.classList.add('inactive')
     finishSwitch = () => {}
   }
   if (!running || !poster.animate) return finish()
   finishSwitch = finish
   const t = 660
-  oldSky.style.display = 'block'
+  for (const layer of [oldSky, outgoing, oldWord]) layer.style.display = 'block'
   tween(oldSky, [{ opacity: 1 }, { opacity: 0.52, offset: 0.45 }, { opacity: 0 }], t)
   tween(newSky, [{ opacity: 0 }, { opacity: 1 }], t)
   // The two faces never share the same frame. Only the backdrop blends.

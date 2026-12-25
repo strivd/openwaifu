@@ -25,7 +25,7 @@ npm test
 npm run preview
 ```
 
-The build checks the files in `dist/`, including the font licenses, links to local assets and the paths used for the animated portraits and demo clips. The browser tests load the built files at both `/` and `/openwaifu/`. The tests use an isolated browser and do not run the commands displayed by the site.
+The build checks the files in `dist/`, including the font licenses, links to local assets and the paths used for the animated portraits and demo clips. The browser tests intercept all requests and load the same built files under both domains, their `www` aliases and the Pages project path. They check the first portrait with the JavaScript bundle delayed, manual switching and the copy buttons. They do not run the displayed commands.
 
 Vite uses a [relative base](https://vite.dev/guide/build.html#relative-base) so the same build works on a project page and a custom domain. Keep links to public files in `data-loop`, `data-video` and screenshot anchors relative to the HTML document. Vite leaves those attributes unchanged.
 
@@ -36,6 +36,16 @@ Vite uses a [relative base](https://vite.dev/guide/build.html#relative-base) so 
 3. Once the [website workflow](../.github/workflows/pages.yml) is on `main`, open **Actions → OpenWaifu website → Run workflow** and select `main`. The deployment job reports the published URL.
 
 Pull requests that change the website or its workflow build and test the page. With Pages enabled, pushes to `main` that change those paths deploy only `website/dist/`. The workflow checks out the website directory and has no mobile or npm publishing steps.
+
+## Domain routing
+
+One build serves both characters. Visitors to `openhusbando.app` and `www.openhusbando.app` start on Ren with the Open Husbando wordmark. Visitors to `openwaifu.app`, `www.openwaifu.app` and the Pages URL start on Hiyori. Both tabs remain available on every host.
+
+The [Cloudflare Worker](cloudflare/site.mjs) serves the GitHub Pages project at both apex domains. It preserves the visitor’s hostname, serves the built site and forwards video range requests. The notification relay has a separate Worker on `push.openwaifu.app`. The `www` aliases are recognized by the page if configured separately.
+
+The usual Pages deployment updates both sites. Only changes to the proxy require a separate deployment. From `website/`, sign in to the account that manages both zones and run `npx wrangler@4.173.1 deploy --config cloudflare/wrangler.toml`. The [configuration](cloudflare/wrangler.toml) declares both custom domains. Keep those routes separate from the notification relay.
+
+Use `?companion=ren` or `?companion=hiyori` to override the initial selection, including in local previews. For example, `/openwaifu/?companion=ren#npm` opens the Ren page with the npm installation tab selected. The app and CLI are named OpenWaifu for both characters.
 
 ## Site assets
 

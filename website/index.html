@@ -6,12 +6,23 @@
     <meta name="theme-color" content="#090a0b">
     <meta
       name="description"
-      content="Meet Hiyori and Ren in OpenWaifu, an animated companion for your OpenClaw agent. Take the app tour and learn how to pair your phone.">
+      content="Meet Hiyori and Ren, animated companions for your OpenClaw agent. Take the app tour and learn how to pair your phone.">
     <title>OpenWaifu</title>
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
     <script type="module" src="./src/main.js"></script>
   </head>
   <body id="top" data-skin="carbon">
+    <script>
+      // Select the portrait and wordmark before the first paint, even on a slow connection.
+      {
+        const companion = new URLSearchParams(location.search).get('companion')
+        const husbando = ['openhusbando.app', 'www.openhusbando.app'].includes(location.hostname)
+        if (companion === 'ren' || (husbando && companion !== 'hiyori')) {
+          document.body.dataset.skin = 'moonrise'
+          document.title = 'Open Husbando'
+        }
+      }
+    </script>
     <a href="#main" class="skip">Skip to content</a>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <defs>
@@ -30,7 +41,7 @@
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
     </svg>
     <main id="main" tabindex="-1">
-      <section class="poster rest" aria-label="OpenWaifu home">
+      <section class="poster rest" aria-labelledby="headline">
         <div class="frame">
           <div class="scenery" data-sky="moonrise" aria-hidden="true">
             <div class="cosmos"></div>
@@ -86,9 +97,9 @@
           <div role="status" class="notice"></div>
           <div class="character">
             <div class="portrait" data-person="hiyori">
-              <img class="figure" src="/assets/hiyori.webp" data-loop="assets/hiyori.avif" alt="Hiyori" fetchpriority="high">
+              <img class="figure" src="/assets/hiyori.webp" data-loop="assets/hiyori.avif" alt="Hiyori">
             </div>
-            <div class="portrait" data-person="ren" hidden>
+            <div class="portrait" data-person="ren">
               <img
                 class="figure"
                 src="/assets/ren.webp"
@@ -109,7 +120,7 @@
           </div>
           <div class="copy">
             <h1 id="headline" aria-live="polite">
-              <span class="sr">OpenWaifu</span>
+              <span class="sr" data-brand>OpenWaifu</span>
               <svg
                 class="logotype"
                 aria-hidden="true"
@@ -141,7 +152,7 @@
                 />
               </svg>
               <svg
-                class="logotype inactive"
+                class="logotype"
                 aria-hidden="true"
                 data-title="ren"
                 xmlns="http://www.w3.org/2000/svg"
@@ -237,7 +248,7 @@
               <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#build-and-install">Read the installation guide</a>.
             </p>
           </div>
-          <div class="shell">
+          <div class="shell" id="npm">
             <div class="shell-head">
               <span class="shell-name">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -273,9 +284,9 @@ openclaw plugins install "$dir/$pkg"</code>
               </div>
               <div data-instructions="npm" hidden>
                 <p>
-                  Use Node.js 24 or later. Run this only if your registry carries the
-                  <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#npm-launcher">official OpenWaifu packages</a>.
-                  Otherwise, choose Source.
+                  Use Node.js 24 or later. If your registry lacks the
+                  <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#npm-launcher">official OpenWaifu packages</a>,
+                  choose Source. Run <code>npx openwaifu</code> for help.
                 </p>
                 <div class="cmd">
                   <code>npx openwaifu install</code>
@@ -309,7 +320,7 @@ openclaw plugins install "$dir/$pkg"</code>
           <div class="setup-end">
             <p>
               Review the installation prompts. If OpenClaw requests a restart, restart the Gateway.
-              Check the native host with <code>doctor</code>, then run the pairing command for a QR code.
+              Check the native host with <code>doctor</code>. Run <code>pair</code> if you still need a QR code.
             </p>
             <details id="pairing">
               <summary>
@@ -333,7 +344,7 @@ openclaw plugins install "$dir/$pkg"</code>
       </section>
       <section class="wrap tour" id="tour" aria-labelledby="tour-title">
         <div class="intro" id="features">
-          <h2 id="tour-title">Inside OpenWaifu</h2>
+          <h2 id="tour-title">Inside <span data-brand>OpenWaifu</span></h2>
           <p>
             See how Hiyori and Ren handle voice, photos and chat. These demos use sample conversations
             and a simulated camera feed.
@@ -474,7 +485,7 @@ openclaw plugins install "$dir/$pkg"</code>
     <footer class="wrap">
       <a class="brand" href="#top">
         <img src="/assets/mark.svg" alt="" width="36" height="36">
-        OpenWaifu
+        <span data-brand>OpenWaifu</span>
       </a>
       <a class="link" href="#top">
         Back to top

@@ -2,11 +2,12 @@ const setup = document.getElementById('install')
 const methods = setup.querySelectorAll('[data-method]')
 const paths = setup.querySelectorAll('[data-instructions]')
 setup.querySelector('.switch').hidden = false
+function selectMethod(method) {
+  for (const button of methods) button.setAttribute('aria-pressed', button.dataset.method === method)
+  for (const path of paths) path.hidden = path.dataset.instructions !== method
+}
 for (const button of methods) {
-  button.addEventListener('click', () => {
-    for (const item of methods) item.setAttribute('aria-pressed', item === button)
-    for (const path of paths) path.hidden = path.dataset.instructions !== button.dataset.method
-  })
+  button.addEventListener('click', () => selectMethod(button.dataset.method))
 }
 for (const row of setup.querySelectorAll('.cmd')) {
   const button = row.querySelector('button')
@@ -36,8 +37,9 @@ for (const row of setup.querySelectorAll('.cmd')) {
     }, 1800)
   })
 }
-function openPairing() {
+function openSection() {
   if (location.hash === '#pairing') document.getElementById('pairing').open = true
+  if (location.hash === '#npm') selectMethod('npm')
 }
-window.addEventListener('hashchange', openPairing)
-openPairing()
+window.addEventListener('hashchange', openSection)
+openSection()

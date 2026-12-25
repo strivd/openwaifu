@@ -161,9 +161,6 @@
   color: #f8f0ff;
 }
 
-.poster .logotype.inactive {
-  display: none;
-}
 .poster .tagline {
   margin-top: 1.65cqw;
   font-size: calc(0.887 * clamp(17px, 2.37cqw, 44px));
@@ -554,8 +551,8 @@
   transform: translate3d(calc(32% * var(--tx)), calc(18% * var(--ty)), 0);
 }
 
-[data-skin='carbon'] [data-sky='moonrise'],
-[data-skin='moonrise'] [data-sky='carbon'] {
+[data-skin='carbon'] .poster :is([data-sky='moonrise'], [data-title='ren'], [data-person='ren']),
+[data-skin='moonrise'] .poster :is([data-sky='carbon'], [data-title='hiyori'], [data-person='hiyori']) {
   display: none;
 }
 .scenery[data-sky] :is(.metal, .cosmos) {
