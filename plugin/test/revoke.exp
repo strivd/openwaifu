@@ -1,0 +1,44 @@
+# Run the installed launcher and real OpenClaw prompts inside a terminal.
+set timeout 25
+set stty_init "rows 36 columns 110"
+set cli [lindex $argv 0]
+proc see {text} {
+  expect {
+    -exact $text {}
+    timeout { puts stderr "Timed out waiting for $text"; exit 1 }
+    eof { puts stderr "Prompt ended before $text"; exit 1 }
+  }
+}
+spawn -noecho $cli revoke
+see "Which connection"
+see "Cancel"
+send "\033\[A"
+see "Cancel"
+send "\r"
+see "No connections revoked."
+expect eof
+if {[lindex [wait] 3] != 0} { exit 1 }
+spawn -noecho $cli revoke
+see "Which connection"
+see "iOS"
+see "Android"
+see "Cancel"
+send "\r"
+see "Revoke access"
+see "No"
+send "\r"
+see "No connections revoked."
+expect eof
+if {[lindex [wait] 3] != 0} { exit 1 }
+spawn -noecho $cli revoke
+see "Which connection"
+see "Cancel"
+send "\033\[B"
+see "Android"
+send "\r"
+see "Revoke access for Alice"
+see "No"
+send "y"
+see "Phone revoked."
+expect eof
+if {[lindex [wait] 3] != 0} { exit 1 }

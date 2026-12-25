@@ -1,0 +1,11 @@
+Hiyori and Ren are original synthetic voices designed with Qwen3-TTS VoiceDesign.
+These NeuTTS Mini 1 presets were encoded from the project's local Pocket TTS
+renders (Kyutai, CC BY 4.0, https://huggingface.co/kyutai/pocket-tts).
+The six abstract avatars use Ren. No Fish Audio recordings are bundled.
+
+NeuTTS Mini 1 and runtime: Copyright 2025-2026 Neuphonic Limited.
+https://github.com/neuphonic/neutts — NeuTTS Open License 1.1.
+See LICENSE, THIRD_PARTY_NOTICES.md and licenses/ in LocalSpeech.
+The decoder includes Qwen3-TTS quantiser projections and their inverse.
+The backbone includes its text tokenizer. Copyright 2026 Alibaba Cloud,
+Apache License 2.0 (licenses/sentencepiece.txt).

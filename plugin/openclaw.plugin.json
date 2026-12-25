@@ -1,0 +1,30 @@
+{
+  "id": "openwaifu",
+  "name": "OpenWaifu",
+  "description": "Pair OpenWaifu phones with OpenClaw over Iroh for direct messages and optional self-hosted notifications.",
+  "channels": ["openwaifu"],
+  "channelConfigs": {
+    "openwaifu": {
+      "schema": {
+        "type": "object",
+        "properties": { "enabled": { "type": "boolean" } },
+        "additionalProperties": false
+      }
+    }
+  },
+  "activation": { "onStartup": true, "onCommands": ["openwaifu"] },
+  "cliCommands": [
+    { "name": "openwaifu", "description": "Pair and manage OpenWaifu phones", "hasSubcommands": true }
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "heartbeat": { "type": "boolean", "description": "Restore the Gateway-wide heartbeat switch at startup without changing agent schedules. Unset leaves OpenClaw in control." },
+      "spokenProgress": { "type": "boolean", "description": "Offer short conversational progress lines for on-device speech. The phone can mute them independently." },
+      "streaming": { "type": "string", "enum": ["off", "simple", "smart", "full"], "description": "Show only final replies, simple progress (default), optional OAuth activity summaries, or summaries plus provisional text and early speech preparation." },
+      "pushRelay": { "type": "string", "description": "Optional trusted HTTPS origin for the hosted or self-hosted relay. Leave unset to disable push." },
+      "agentId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "description": "Configured agent for phones paired without --agent. Otherwise uses the system, default or sole agent." }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,9 @@
+OpenWaifu
+
+Project-owned source code is licensed under the Apache License, Version 2.0.
+OpenWaifu includes work derived from the original Pocket and Iroh integration.
+Third-party dependencies retain their respective licenses and notices.
+The OpenWaifu and Strivd marks and the separately distributed character and
+voice assets are outside the project code license.
+
+Source and credits: https://github.com/strivd/openwaifu

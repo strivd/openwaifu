@@ -1,0 +1,59 @@
+{
+  "name": "@strivd/openwaifu",
+  "version": "0.2.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strivd/openwaifu.git",
+    "directory": "plugin"
+  },
+  "description": "Pair OpenWaifu phones with OpenClaw over Iroh for direct messages and optional self-hosted notifications.",
+  "type": "module",
+  "files": [
+    "index.mjs",
+    "native.mjs",
+    "pairing.mjs",
+    "bridge.mjs",
+    "live.mjs",
+    "heartbeat.mjs",
+    "progress.json",
+    "grants.mjs",
+    "hosts.mjs",
+    "revoke.mjs",
+    "images.mjs",
+    "notify.mjs",
+    "channel.mjs",
+    "openclaw.plugin.json",
+    "bin/openwaifu-host",
+    "bin/openwaifu-host.exe"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:host": "node scripts/pack.mjs host",
+    "pack:plugin": "node scripts/pack.mjs plugin",
+    "test": "node --test test/*.test.mjs && node scripts/build.mjs test",
+    "test:cli": "./test/cli.sh",
+    "test:packages": "node test/archives.mjs && node test/packages.mjs",
+    "test:archives": "node test/archives.mjs --all"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.mjs"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.9.9"
+    },
+    "build": {
+      "openclawVersion": "2026.9.9"
+    },
+    "install": {
+      "minHostVersion": ">=2026.9.9"
+    },
+    "channel": {
+      "id": "openwaifu",
+      "label": "OpenWaifu",
+      "blurb": "Direct messages to paired OpenWaifu phones over Iroh."
+    }
+  }
+}

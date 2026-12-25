@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>OpenWaifu</title>
+  <defs>
+    <linearGradient id="twilight" x1="10%" y1="0%" x2="80%" y2="100%">
+      <stop stop-color="#e563c3"/>
+      <stop offset=".52" stop-color="#8550f4"/>
+      <stop offset="1" stop-color="#395bef"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="85" y1="172" x2="57" y2="114">
+      <stop stop-color="#b6acf1"/>
+      <stop offset=".56" stop-color="#edeaff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <clipPath id="w">
+      <path d="M32 83
+        C28 68.76 35.4 57 50.5 57
+        C61.7 57 68 63.25 71 74
+        L90 142 L109 96.4
+        C113 86.8 119 82 128 82
+        C137 82 143 86.8 147 96.4
+        L166 142 L185 74
+        C188 63.25 194.3 57 205.5 57
+        C220.6 57 228 68.76 224 83
+        L199 172
+        C194.79 187 183.5 195 169 195
+        C154 195 144.6 187.7 139 175
+        L128 150 L117 175
+        C111.4 187.7 102 195 87 195
+        C72.5 195 61.21 187 57 172Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#twilight)"/>
+  <g transform="scale(4)" clip-path="url(#w)">
+    <rect width="256" height="256" fill="white"/>
+    <path id="arm" fill="url(#fold)" d="M20 90 H100 L90 142 L84 156.4
+      C77 173.2 67.5 194.4 55 175 L20 180Z"/>
+    <use href="#arm" transform="translate(256 0) scale(-1 1)"/>
+  </g>
+</svg>

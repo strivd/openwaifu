@@ -1,0 +1,24 @@
+[package]
+name = "openwaifu-iroh"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/strivd/openwaifu"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+iroh = "1.6"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "sync", "time"] }
+anyhow = "1"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+base64 = "0.22"
+data-encoding = "2"
+getrandom = "0.4"
+sha2 = "0.11"
+
+# Avoid a C NEON object with a higher deployment target than the app.
+[target.'cfg(target_os = "ios")'.dependencies]
+blake3 = { version = "1", features = ["pure"] }

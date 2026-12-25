@@ -1,0 +1,72 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "Ren.moc3",
+    "Textures": [
+      "atlas.png"
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "Idle.motion3.json",
+          "FadeInTime": 0.35,
+          "FadeOutTime": 0.26
+        }
+      ],
+      "TapBody": [
+        {
+          "File": "TapBody.motion3.json",
+          "FadeInTime": 0.29,
+          "FadeOutTime": 0.26
+        }
+      ]
+    },
+    "Physics": "Ren.physics3.json",
+    "DisplayInfo": "Ren.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "Joy",
+        "File": "Joy.exp3.json"
+      },
+      {
+        "Name": "Curious",
+        "File": "Curious.exp3.json"
+      },
+      {
+        "Name": "Shy",
+        "File": "Shy.exp3.json"
+      },
+      {
+        "Name": "Concern",
+        "File": "Concern.exp3.json"
+      },
+      {
+        "Name": "Surprise",
+        "File": "Surprise.exp3.json"
+      }
+    ]
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "ArtTorso",
+      "Name": "Body"
+    }
+  ]
+}

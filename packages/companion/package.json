@@ -1,0 +1,24 @@
+{
+  "name": "@openwaifu/companion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*.vue": "./*.vue",
+    "./*": "./*.ts"
+  },
+  "peerDependencies": {
+    "@capacitor-firebase/messaging": "8.7.0",
+    "@capacitor/core": "8.7.1",
+    "@ionic/vue": "8.8.21",
+    "@mdit/plugin-katex": "1.2.1",
+    "@noble/hashes": "2.5.0",
+    "dompurify": "3.5.1",
+    "highlight.js": "11.12.0",
+    "ionicons": "8.1.1",
+    "jsqr": "1.4.0",
+    "markdown-it": "15.1.0",
+    "vue": "3.5.47",
+    "pixi-live2d-display": "0.4.0"
+  }
+}

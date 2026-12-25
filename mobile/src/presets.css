@@ -1,0 +1,446 @@
+/* Keep a palette on each keyed pane so the departing connection retains its
+   own artwork during a swipe. The main palette also reaches chat and the mic. */
+[data-companion] {
+  --night: #0e1216;
+  --visual-accent: #9ce7d6;
+  --bloom: #2c4146;
+  --sky: radial-gradient(ellipse 86% 57% at 50% 44%, var(--bloom), transparent);
+  --art: none;
+  --stars:
+    radial-gradient(circle at 15% 35%, #fff9 .8px, transparent 1.6px) 0 0 / 173px 207px,
+    radial-gradient(circle at 72% 63%, #fffa .5px, transparent 1.2px) 0 0 / 139px 127px,
+    radial-gradient(circle at 44% 21%, #fff6 .5px, transparent 1.1px) 0 0 / 81px 91px;
+}
+
+.stage-pane { background: var(--night) }
+.visual-backdrop, main[data-companion]:not(.capturing)::before {
+  position: absolute;
+  inset: -14px; /* Cover the full travel of the counter-moving layer. */
+  background: var(--art), var(--sky);
+  pointer-events: none;
+}
+/* The onboarding preview has its own grid row below the safe-area header. */
+.pairing[data-renderer="canvas"] .visual-backdrop {
+  -webkit-mask-image: linear-gradient(transparent 14px, black 52px, black 72%, transparent calc(100% - 14px));
+  mask-image: linear-gradient(transparent 14px, black 52px, black 72%, transparent calc(100% - 14px));
+}
+/* A stationary, dimmed print extends behind the chat composer and safe areas.
+   It's already there when the user starts to drag, before History loads. */
+main[data-companion]:not(.capturing)::before {
+  content: '';
+  z-index: -1;
+  opacity: var(--print-opacity, .48);
+  -webkit-mask-image: linear-gradient(transparent, black 20% 62%, transparent);
+  mask-image: linear-gradient(transparent, black 20% 62%, transparent);
+}
+main[data-companion] .history-pane { --rose: var(--visual-accent) }
+@media (prefers-reduced-motion: reduce) {
+  .visual-backdrop { transform: none !important }
+}
+
+/* Carbon and Moonrise, framed for a portrait viewport. The dial and the
+   crescent are part of the print, so they also appear in the chat. */
+[data-companion="Hiyori"] {
+  --night:#090a0b;
+  --bubble:#303236;
+  --visual-accent:#ebeef5;
+  --print-opacity:.52;
+  --sky:radial-gradient(ellipse 86% 72% at 50% 40%,#44474c,#151619 56%,#090a0b 93%);
+  --art:
+    radial-gradient(circle at 50% 40%, transparent 38vmin, #ffffff61 38.1vmin, #202124 38.4vmin 39.3vmin,
+      #e3e6fa57 39.4vmin, transparent 39.7vmin 43.4vmin, #ffffff36 43.6vmin, transparent 43.8vmin),
+    radial-gradient(circle at 50% 40%, #65686e, #1e1f22 38vmin, transparent 38.1vmin),
+    repeating-linear-gradient(125deg,transparent 0 2px,#0002 2px 3px);
+}
+[data-companion="Ren"] {
+  --night:#090911;
+  --bubble:#342e54;
+  --visual-accent:#d0c4ff;
+  --print-opacity:.48;
+  --sky:radial-gradient(ellipse 85% 67% at 50% 40%,#675383,#2a2445 41%,#111123 72%,#090911);
+  --moon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><defs><radialGradient id='moon' cx='.62' cy='.32' r='.75'><stop offset='.16' stop-color='%23171b37'/><stop offset='.71' stop-color='%23393560'/><stop offset='1' stop-color='%23776392'/></radialGradient></defs><circle cx='300' cy='300' r='202' fill='url(%23moon)' stroke='%23dcd5ff55'/><path d='M383 88A225 225 0 1 0 504 395A211 211 0 0 1 383 88Z' fill='%23eee6ff' opacity='.91' transform='rotate(-12 300 300)'/><g fill='none' stroke='%23d8ceff80'><circle cx='300' cy='300' r='235'/><ellipse cx='300' cy='300' rx='298' ry='121' transform='rotate(-32 300 300)'/></g></svg>");
+  --moon-size:111vmin;
+  --art:var(--moon) 50% 40% / var(--moon-size) var(--moon-size) no-repeat, var(--stars);
+}
+.atmosphere {
+  position:absolute; inset:0; color:var(--visual-accent); pointer-events:none;
+}
+.atmosphere::before, .atmosphere::after {
+  content:''; position:absolute; inset:0; background-repeat:no-repeat;
+}
+:is([data-companion="Hiyori"],[data-companion="Ren"]) .atmosphere {
+  inset:40% auto auto 50%; width:82vmin; aspect-ratio:1; translate:-50% -50%; border-radius:50%;
+}
+[data-companion="Hiyori"] .atmosphere::before {
+  border-radius:50%; background:repeating-conic-gradient(#bbbcc2 0 .42deg,transparent .5deg 3deg);
+  mask:radial-gradient(closest-side,transparent 95%,#000 96%);
+  animation:turn-sky 48s linear infinite;
+}
+[data-companion="Hiyori"] .atmosphere::after {
+  inset:3.6%; border-radius:50%; background:linear-gradient(105deg,transparent 26%,#ffffff36 48%,transparent 66%);
+  box-shadow:inset 0 0 12px #ffffff21;
+  animation:turn-sky 15s linear infinite reverse;
+}
+[data-companion="Ren"] .atmosphere {
+  width:87vmin; box-shadow:0 0 12vmin #a78dff48,inset 0 0 8vmin #bea4ff42;
+  animation:turn-sky 48s linear infinite;
+}
+[data-companion="Ren"] .atmosphere::before, [data-companion="Ren"] .atmosphere::after {
+  width:5%; aspect-ratio:1; inset:12% auto auto 12%; background:#fff6ff;
+  clip-path:polygon(50% 0,59% 39%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 39%);
+  animation:glimmer 3.6s ease-in-out infinite alternate;
+}
+[data-companion="Ren"] .atmosphere::after { inset:84% 8% auto auto; width:3%; animation-delay:-2s }
+
+/* Small pools of light and moving reflections stay behind each avatar.
+   Animate only opacity and transforms, leaving tilt on the parent layer. */
+[data-companion="Strivd"] .atmosphere::before {
+  inset:50% auto auto 50%; width:106vmin; aspect-ratio:1; translate:-50% -50%;
+  background:conic-gradient(transparent 0 80deg,#73f5e566 108deg,currentColor 110deg,transparent 111deg 260deg,#6ff7e477 290deg,transparent 291deg);
+  mask:radial-gradient(closest-side,transparent 78%,#000 80% 81%,transparent 82% 95%,#000 96% 97%,transparent 98%);
+  animation:turn-sky 12s linear infinite;
+}
+[data-companion="Strivd"] .atmosphere::after {
+  background:radial-gradient(circle,transparent 36vmin,#7ef3db42 41vmin,transparent 46vmin);
+  animation:glimmer 2.6s ease-in-out alternate infinite;
+}
+[data-companion="Prism"] .atmosphere::before {
+  background:linear-gradient(115deg,transparent 44%,#f5e1ff24 50%,#f2daff6b 50.15%,transparent 50.5%);
+  animation:refraction 8s ease-in-out infinite;
+}
+[data-companion="Prism"] .atmosphere::after {
+  background:radial-gradient(circle at 82% 26%,#ffe9ff 1px,#d5b2ff66 3px,transparent 17px),
+    radial-gradient(circle at 12% 64%,#fffbff 1px,#a47bff66 3px,transparent 12px);
+  animation:glimmer 2.1s ease-in-out infinite alternate;
+}
+[data-companion="Stack"] .atmosphere::before, [data-companion="Stack"] .atmosphere::after {
+  inset:-20% -15%; background:repeating-linear-gradient(26deg,transparent 0 83px,#9ecaff44 84px,transparent 87px 172px);
+  animation:grid-pass 9s linear infinite;
+}
+[data-companion="Stack"] .atmosphere::after { scale:-1 1; animation-duration:13s; animation-direction:reverse }
+[data-companion="Tide"] .atmosphere::before, [data-companion="Tide"] .atmosphere::after {
+  inset:-8%; background:radial-gradient(ellipse 106% 22% at 2% 57%,transparent 74%,#66d4ff30 91%,#97edff96 92%,transparent 93%);
+  animation:swell 4.6s ease-in-out infinite alternate;
+}
+[data-companion="Tide"] .atmosphere::after { scale:-1 -1; animation-delay:-2.5s; animation-duration:6s }
+[data-companion="Ink"] .atmosphere::before, [data-companion="Ink"] .atmosphere::after {
+  background:radial-gradient(circle at 10% 30%,#88ffdf30 3vmin,#8fffe977 3.5vmin,transparent 4vmin),
+    radial-gradient(circle at 24% 24%,#9cffe9cc,transparent 1.7vmin),radial-gradient(ellipse at 0 30%,#35fac741,transparent 35%);
+  animation:float-ink 6s ease-in-out infinite alternate;
+}
+[data-companion="Ink"] .atmosphere::after { scale:-1 -1; animation-delay:-3s; animation-duration:8s }
+[data-companion="Jarvis"] .atmosphere::before {
+  background:radial-gradient(circle at 16% 48%,currentColor,transparent 3px),radial-gradient(circle at 70% 36%,#ffdc94,transparent 2px),
+    radial-gradient(circle at 83% 57%,#ffc688,transparent 3px),radial-gradient(circle at 29% 63%,#ffdf89,transparent 4px);
+  animation:embers 5s ease-out infinite;
+}
+[data-companion="Jarvis"] .atmosphere::after { content:none }
+[data-variant="Reduced"] .atmosphere { opacity:.56 }
+.visual-backdrop.still .atmosphere,
+.visual-backdrop.still .atmosphere::before, .visual-backdrop.still .atmosphere::after { animation-play-state:paused }
+@keyframes turn-sky { to { transform:rotate(1turn) } }
+@keyframes glimmer { from { opacity:.18; transform:scale(.94) } to { opacity:.94; transform:scale(1.08) } }
+@keyframes refraction { 0% { transform:translateX(-72%); opacity:0 } 35%,65% { opacity:.85 } 100% { transform:translateX(72%); opacity:0 } }
+@keyframes grid-pass { to { transform:translate(-75.4px,154.6px) } }
+@keyframes swell { from { transform:translateY(-4%) rotate(-4deg); opacity:.5 } to { transform:translateY(4%) rotate(4deg) } }
+@keyframes float-ink { from { transform:translate(0,6%) } to { transform:translate(10%,-7%) scale(1.12) } }
+@keyframes embers { 0% { transform:translateY(20%); opacity:0 } 28% { opacity:1 } 100% { transform:translate(5%,-26%); opacity:0 } }
+
+/* Only the live stage reflects light. The same smoothed tilt that moves
+   the artwork drives these fixed gradients, with no separate animation. */
+.visual-backdrop { --tilt-x:0; --tilt-y:0; --shine:0; --light:var(--shine) }
+[data-variant="Reduced"] .visual-backdrop { --light:calc(.55 * var(--shine)) }
+.reflection {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  opacity:var(--light); color:var(--visual-accent);
+}
+.visual-backdrop.still .reflection, .visual-backdrop.still::after { display:none }
+@media (prefers-reduced-motion:reduce) {
+  .reflection, .visual-backdrop::after { display:none }
+}
+.reflection::before, .reflection::after {
+  content:''; position:absolute; inset:0;
+  transform:translate3d(calc(32% * var(--tilt-x)),calc(18% * var(--tilt-y)),0);
+}
+.reflection::after {
+  transform:translate3d(calc(-28% * var(--tilt-x)),calc(-17% * var(--tilt-y)),0);
+}
+
+/* Satin sweep on the dial face and a pair of opposing catches on the rim. */
+[data-companion="Hiyori"] .visual-backdrop { --diameter:76vmin }
+[data-companion="Strivd"] .visual-backdrop { --diameter:84vmin; --axis:50% }
+[data-companion="Strivd"][data-variant="Reduced"] .visual-backdrop { --diameter:70vmin }
+[data-companion="Strivd"][data-variant="Outline"] .visual-backdrop { --diameter:78vmin }
+:is([data-companion="Hiyori"],[data-companion="Ren"],[data-companion="Strivd"]) .reflection {
+  inset:var(--axis,40%) auto auto 50%; width:var(--diameter); aspect-ratio:1; translate:-50% -50%; border-radius:50%;
+}
+:is([data-companion="Hiyori"],[data-companion="Strivd"]) .reflection::before {
+  inset:-30%;
+  /* Slide toward the edge exposed by the moving portrait. */
+  transform:translate3d(calc(-30% * var(--tilt-x)),calc(-17% * var(--tilt-y)),0);
+  background:radial-gradient(ellipse 18% 25%,#f1f6ff5e,transparent),
+    linear-gradient(125deg,transparent 32%,#ffffff49 43%,#ffffff15 47%,#ffffff70 49%,transparent 53%,#ffffff38 57%,transparent 60%);
+}
+:is([data-companion="Hiyori"],[data-companion="Strivd"]) .reflection::after {
+  border-radius:50%;
+  background:conic-gradient(transparent 35deg,currentColor 62deg,#fff 71deg,transparent 96deg 207deg,currentColor 241deg,transparent 273deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 1px));
+  transform:rotate(calc(18deg + 22deg * var(--tilt-x) - 30deg * var(--tilt-y)));
+}
+/* Allow a little bloom outside the rim. The two glints are 76% of this
+   layer's width apart, exactly one dial diameter. */
+:is([data-companion="Hiyori"],[data-companion="Strivd"]) .visual-backdrop::after {
+  content:''; position:absolute; top:var(--axis,40%); left:50%; width:calc(var(--diameter) / .76);
+  aspect-ratio:1; translate:-50% -50%;
+  --near:12% 50%; --far:88% 50%;
+  opacity:var(--light);
+  background:
+    radial-gradient(ellipse 6% .45% at var(--near),white,transparent),
+    radial-gradient(ellipse .5% 5% at var(--near),white,transparent),
+    radial-gradient(circle closest-side at var(--near),white 1%,#dceaff9c 8%,transparent 66%),
+    radial-gradient(ellipse 5% .45% at var(--far),white,transparent),
+    radial-gradient(ellipse .5% 5% at var(--far),white,transparent),
+    radial-gradient(circle at var(--far),white,#dcfaff85 1%,transparent 7%);
+  transform:rotate(calc(22deg * var(--tilt-x) - 30deg * var(--tilt-y)));
+}
+/* A single moving highlight clipped to the moon's disk. Rotating a pair of
+   full-size gradients over an SVG mask dropped backdrop tiles on Android.
+   The disk spans 404 of 600 units. Its center is 10% below the 40% anchor. */
+[data-companion="Ren"] .reflection {
+  --diameter:calc(var(--moon-size) * 404 / 600);
+  --axis:calc(40% + var(--moon-size) * .1);
+  will-change:opacity;
+}
+[data-companion="Ren"] .reflection::before {
+  transform:translate3d(calc(-42% * var(--tilt-x)),calc(-17% * var(--tilt-y)),0);
+  background:radial-gradient(ellipse 34% 40% at 50% 38%,#fff9ffac,#c0acff6b 48%,transparent);
+}
+[data-companion="Ren"] .reflection::after { content:none }
+[data-companion="Strivd"] .reflection::before {
+  background:radial-gradient(ellipse 19% 25%,#eafffb8f,#7ef3db36 56%,transparent),
+    linear-gradient(123deg,transparent 34%,#9efff437 46%,transparent 52%);
+}
+
+/* Split beams, the grid horizon, surf, dye and embers each catch the
+   same light differently. Keep the highlights away from the controls. */
+[data-companion="Prism"] .reflection::before {
+  inset:12% -30%; mask:radial-gradient(closest-side,#000 35%,transparent);
+  background:linear-gradient(124deg,transparent 37%,#b682ff69 46%,#fff6ffac 47%,#85eaff57 48%,transparent 52%,#efc7ff64 55%,transparent 56%);
+}
+[data-companion="Prism"] .reflection::after {
+  background:radial-gradient(ellipse 33% 16%,#ffe4ff80,#cd94ff46 36%,transparent);
+}
+[data-companion="Stack"] .reflection::before {
+  background:radial-gradient(ellipse 45% 1% at 50% 58%,#f8ffffcf,#88c6ff80 22%,transparent),
+    radial-gradient(ellipse 47% 18% at 50% 58%,#87c7ff7d,transparent);
+  transform:translate3d(calc(40% * var(--tilt-x)),0,0);
+}
+[data-companion="Stack"] .reflection::after {
+  background:repeating-linear-gradient(26deg,transparent 0 83px,#b4e7ff9c 84px,transparent 87px 172px);
+  mask:radial-gradient(ellipse 44% 29%,black,transparent);
+}
+[data-companion="Tide"] .reflection::before, [data-companion="Tide"] .reflection::after {
+  background:radial-gradient(ellipse 42% 12%,#ecffffae,#53edf986 20%,transparent);
+  transform:translate3d(calc(40% * var(--tilt-x)),calc(15% * var(--tilt-y)),0) rotate(-12deg);
+}
+[data-companion="Tide"] .reflection::after {
+  background:radial-gradient(ellipse 42% 9%,#fff6ff8a,#e094ff60 26%,transparent);
+  transform:translate3d(calc(-40% * var(--tilt-x)),calc(-15% * var(--tilt-y)),0) rotate(12deg);
+}
+[data-companion="Ink"] .reflection::before {
+  background:radial-gradient(circle at 45% 41%,#eafffbab,#76ffe062 5vmin,transparent 28vmin);
+}
+[data-companion="Ink"] .reflection::after {
+  background:radial-gradient(circle at 55% 61%,#ffc6f99c,#f78cff5c 6vmin,transparent 26vmin);
+}
+/* Keep the two moving lights close to their painted bounds, especially on
+   tall screens where most of a full-screen texture would be transparent. */
+[data-companion="Jarvis"] .reflection::before {
+  inset:calc(50% - 27vmin) 0;
+  background:radial-gradient(ellipse 46% 1vh,#fff6bbdb,#ffcb7177 34%,transparent),
+    radial-gradient(circle,#fff4c8bd,#ffab4277 5vmin,transparent 27vmin);
+  transform:translate3d(calc(43% * var(--tilt-x)),calc(9vh * var(--tilt-y)),0);
+}
+[data-companion="Jarvis"] .reflection::after {
+  inset:calc(50% - 18vmin);
+  background:radial-gradient(circle,#fff5c3cc,#ff9e3559 3vmin,transparent 18vmin);
+  transform:translate3d(calc(-28vw * var(--tilt-x)),calc(-17vh * var(--tilt-y)),0);
+}
+
+/* Strivd · an instrument dial, a frosted lens, then a fine range finder. */
+[data-companion="Strivd"] {
+  --visual-accent: #7ef3db;
+  --night: #061317;
+  --bubble: #173e40;
+  --bloom: #12625f;
+  --art:
+    radial-gradient(circle, transparent 42vmin, #70f2d349 42.2vmin, transparent 42.6vmin 51vmin, #89ffdc38 51.2vmin, transparent 51.5vmin),
+    radial-gradient(circle, #185154 19vmin, #0c323a 39vmin, transparent 43vmin 48vmin, #0f3439 49vmin, var(--night) 82vmin),
+    repeating-conic-gradient(#6ee2cb70 0 .25deg, transparent .4deg 3deg);
+}
+[data-companion="Strivd"][data-variant="Reduced"] {
+  --visual-accent: #a1d7ce;
+  --bloom: #275052;
+  --art:
+    radial-gradient(circle, #0e252b 35vmin, #aceee430 35.2vmin, transparent 37vmin),
+    radial-gradient(circle, #b8efe00a 42vmin, #b8efe029 45vmin, transparent 45.2vmin);
+}
+[data-companion="Strivd"][data-variant="Outline"] {
+  --visual-accent: #b7fbed;
+  --bloom: #113436;
+  --art:
+    repeating-radial-gradient(circle, transparent 0 13vmin, #7ce3cd36 13.1vmin, transparent 13.4vmin),
+    radial-gradient(circle, #adfff737 .8px, transparent 1.2px) center / 22px 22px;
+}
+
+/* Prism · light refracted through planes of glass. */
+[data-companion="Prism"] {
+  --visual-accent: #c4a3ff;
+  --night: #110d26;
+  --bubble: #362958;
+  --bloom: #6139a7;
+  --art:
+    linear-gradient(124deg, transparent 26%, #b7a3ff38 26.1%, transparent 47%),
+    linear-gradient(53deg, transparent 57%, #fe9fff30 69%, #ffe9ff83 69.1%, transparent 69.3%),
+    linear-gradient(132deg, transparent 56%, #8c79ff54 56.1%, transparent 66%),
+    linear-gradient(39deg, transparent 29%, #877fff4f 29.1%, transparent 46%), var(--stars);
+}
+[data-companion="Prism"][data-variant="Reduced"] {
+  --visual-accent: #d1bee9;
+  --bloom: #43365e;
+  --art:
+    conic-gradient(from -45deg at 50% 25%, transparent 25%, #e1c3ff21 25.1%, transparent 37.5% 62.5%, #b598ff21 75%, transparent 75.1%),
+    conic-gradient(from 135deg at 50% 75%, transparent 25%, #9183ff2e 25.1%, transparent 50%, #dec1ff17 75%, transparent 75.1%);
+}
+[data-companion="Prism"][data-variant="Outline"] {
+  --visual-accent: #e1cfff;
+  --bloom: #312452;
+  --art:
+    repeating-conic-gradient(from 30deg at 50% 23%, #c5adff36 0 .12deg, transparent .25deg 60deg),
+    repeating-conic-gradient(from 30deg at 50% 77%, #a793ff38 0 .12deg, transparent .25deg 60deg);
+}
+
+/* Stack · a cobalt horizon, suspended plates and isometric drafting lines. */
+[data-companion="Stack"] {
+  --visual-accent: #8dbbff;
+  --night: #080f21;
+  --bubble: #1d3358;
+  --bloom: #1b478a;
+  --art:
+    linear-gradient(transparent 0 48%, #5bbdff42 57.8%, #a5e2ffac 58%, #142e658a 58.3%, transparent 67%),
+    repeating-conic-gradient(from 90deg at 50% 0, #9fcbff57 0 .16deg, transparent .4deg 10deg) center bottom / 100% 42% no-repeat,
+    repeating-linear-gradient(#8fc7ff3b 0 1px, transparent 1px 22px) center bottom / 100% 42% no-repeat,
+    radial-gradient(circle, #a7dcff45 .7px, transparent 1.3px) center / 26px 26px;
+}
+[data-companion="Stack"][data-variant="Reduced"] {
+  --visual-accent: #abc5e7;
+  --bloom: #263d5e;
+  --art:
+    linear-gradient(155deg, #a4d7ff17 23%, transparent 23.1% 74%, #95bcff17 74.1%),
+    linear-gradient(25deg, transparent 25%, #77afff20 25.1%, transparent 50%, #85bcff20 77%, transparent 77.1%);
+}
+[data-companion="Stack"][data-variant="Outline"] {
+  --visual-accent: #c1d8ff;
+  --bloom: #162849;
+  --art:
+    repeating-linear-gradient(26deg, transparent 0 34px, #84baff27 35px, transparent 36px),
+    repeating-linear-gradient(-26deg, transparent 0 34px, #84baff27 35px, transparent 36px);
+}
+
+/* Tide · a band of bioluminescent surf. */
+[data-companion="Tide"] {
+  --visual-accent: #88e4ff;
+  --night: #070e20;
+  --bubble: #1c3a51;
+  --bloom: #143e66;
+  --art:
+    radial-gradient(ellipse 93% 21% at 2% 58%, transparent 66%, #5af9ff24 91%, #90fcff66 93%, transparent 94%),
+    radial-gradient(ellipse 99% 23% at 98% 43%, transparent 66%, #cc9bff26 91%, #ffc3eb73 93%, transparent 94%),
+    radial-gradient(ellipse 67% 24% at 0 46%, #1da7b759, transparent),
+    radial-gradient(ellipse 67% 24% at 100% 54%, #b565dd61, transparent);
+}
+[data-companion="Tide"][data-variant="Reduced"] {
+  --visual-accent: #a6d3e7;
+  --bloom: #22405c;
+  --art:
+    radial-gradient(ellipse 120% 43% at 19% 1%, #81d1ea0a 79%, #81d1ea23 99.6%, transparent 100%),
+    radial-gradient(ellipse 114% 43% at 86% 94%, #7093c009 75%, #7093c02b 99.6%, transparent 100%);
+}
+[data-companion="Tide"][data-variant="Outline"] {
+  --visual-accent: #b1edff;
+  --bloom: #132e43;
+  --art:
+    radial-gradient(ellipse 140% 23%, #0d2437 36%, transparent 91%),
+    repeating-radial-gradient(ellipse 135% 33% at 0 4%, transparent 0 9%, #72d4f84a 9.3%, transparent 9.6% 10%) top / 100% 50% no-repeat,
+    repeating-radial-gradient(ellipse 135% 33% at 100% 96%, transparent 0 9%, #ada5ff50 9.3%, transparent 9.6% 10%) bottom / 100% 50% no-repeat;
+}
+
+/* Ink · pools of turquoise and mulberry dye. */
+[data-companion="Ink"] {
+  --visual-accent: #85f4d7;
+  --night: #100f25;
+  --bubble: #243c45;
+  --bloom: #352e6d;
+  --art:
+    radial-gradient(circle at 18% 28%, #ccfff866, #87ffd612 3vmin, #b2fff973 3.4vmin, transparent 3.7vmin),
+    radial-gradient(circle at 25% 24%, #bdfff69c, transparent 1.5vmin),
+    radial-gradient(circle at 86% 68%, #ffc1fa29 4vmin, #ffcafa5c 5vmin, transparent 5.3vmin),
+    radial-gradient(ellipse 80% 44% at -3% 18%, transparent 30%, #3967a52e 53%, #29dfbb70 79%, transparent),
+    radial-gradient(ellipse 72% 55% at 105% 91%, transparent 30%, #b538bb54 66%, #ff76cd66 81%, transparent);
+}
+[data-companion="Ink"][data-variant="Reduced"] {
+  --visual-accent: #b5d7da;
+  --bloom: #24434c;
+  --art:
+    radial-gradient(ellipse 81% 53% at -13% 24%, #a0e7e711 76%, #a0e7e724 99.6%, transparent 100%),
+    radial-gradient(ellipse 78% 42% at 100% 68%, #7297ca14 69%, #7297ca2b 99.6%, transparent 100%);
+}
+[data-companion="Ink"][data-variant="Outline"] {
+  --visual-accent: #c1f9ef;
+  --bloom: #132f3b;
+  --art:
+    repeating-radial-gradient(ellipse 72% 40% at -4% 19%, transparent 0 7%, #8ef7c930 7.2%, transparent 7.6% 10%),
+    repeating-radial-gradient(ellipse 80% 49% at 103% 79%, transparent 0 10%, #e8abff24 10.3%, transparent 10.6% 12%);
+}
+
+/* Jarvis · embers, a backlit perforated screen, then orbital traces. */
+[data-companion="Jarvis"] {
+  --visual-accent: #ffb75c;
+  --night: #140e0c;
+  --bubble: #472e20;
+  --bloom: #592608;
+  --art:
+    radial-gradient(ellipse 97% 2% at 50% 50%, #ffa54d75, transparent),
+    radial-gradient(ellipse 72% 39% at 50% 50%, transparent 60%, #ff934535 74%, transparent 87%),
+    var(--stars);
+}
+[data-companion="Jarvis"][data-variant="Reduced"] {
+  --visual-accent: #edc58e;
+  --bloom: #392318;
+  --art:
+    radial-gradient(ellipse 60% 37%, #27190e 50%, transparent),
+    radial-gradient(circle, #ffbd5d42 .8px, transparent 1.3px) center / 10px 10px;
+}
+[data-companion="Jarvis"][data-variant="Outline"] {
+  --visual-accent: #ffdc99;
+  --bloom: #32200f;
+  --art:
+    radial-gradient(ellipse 72% 23%, transparent 76%, #ffb4545e 76.4%, transparent 77% 92%, #feb56845 92.4%, transparent 93%),
+    radial-gradient(ellipse 31% 37%, transparent 90%, #ffe18c4d 90.3%, transparent 90.7%),
+    var(--stars);
+}
+
+/* Reuse Hiyori's Carbon backdrop, with mint accents on the pairing controls. */
+.pairing[data-companion="Hiyori"] .pair-cta { --rose:#9aefda }
+.pairing[data-companion="Ren"] {
+  --art:var(--moon) 50% 7% / var(--moon-size) var(--moon-size) no-repeat, var(--stars);
+}
+.pairing[data-companion="Ren"] .reflection { --axis:calc(7% + var(--moon-size) * .43) }
+.pairing[data-companion="Ren"] .visual-backdrop { mask-image:linear-gradient(#0001 3%,#0002 9%,black 22%) }
+.pairing[data-companion="Jarvis"][data-variant="Original"] {
+  --night:#100e0d;
+  --visual-accent:#ffb976;
+  --art:var(--stars),linear-gradient(transparent 49%,#fab07024 50%,transparent 51%);
+  --sky:radial-gradient(ellipse 65% 58%,#8a410c77,#42200a44 54%,transparent 91%);
+}
+.pairing[data-companion="Jarvis"][data-variant="Original"] :is(.atmosphere,.reflection) { display:none }

@@ -1,0 +1,69 @@
+name: Build OpenWaifu npm packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15,       target: darwin-arm64, cpu: arm64, rust: aarch64-apple-darwin }
+          - { runner: macos-15-intel, target: darwin-x64,   cpu: x64,   rust: x86_64-apple-darwin }
+          - { runner: ubuntu-22.04,   target: linux-x64,    cpu: x64,   rust: x86_64-unknown-linux-gnu }
+          - { runner: ubuntu-22.04-arm, target: linux-arm64, cpu: arm64, rust: aarch64-unknown-linux-gnu }
+          - { runner: windows-2025,   target: win32-x64,    cpu: x64,   rust: x86_64-pc-windows-msvc }
+          - { runner: windows-11-arm, target: win32-arm64,  cpu: arm64, rust: aarch64-pc-windows-msvc }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: plugin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          architecture: ${{ matrix.cpu }}
+      - run: rustup toolchain install stable-${{ matrix.rust }} --profile minimal
+      - run: rustup default stable-${{ matrix.rust }}
+      - run: npm test
+      - run: node ../scripts/build-npm-host.mjs
+      - run: npm run pack:host -- ${{ matrix.target }}
+      - run: npm run pack:plugin
+      - run: npm run test:packages
+      - run: node ../scripts/check-npm.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openwaifu-host-${{ matrix.target }}
+          path: plugin/dist/strivd-openwaifu-host-*.tgz
+          if-no-files-found: error
+      - if: matrix.target == 'linux-x64'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openwaifu-plugin-and-launcher
+          path: |
+            plugin/dist/*.tgz
+            !plugin/dist/strivd-openwaifu-host-*.tgz
+          if-no-files-found: error
+
+  inspect:
+    needs: native
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: plugin/dist
+          merge-multiple: true
+      - run: node scripts/check-npm.mjs --all

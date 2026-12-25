@@ -1,0 +1,31 @@
+name: Verify community build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: rustup default stable
+      - run: npm install --global openclaw@2026.9.9
+      - run: command -v expect || brew install expect
+      - run: ./scripts/verify.sh --cli
+      - name: Check packed onboarding and Gateway activation on minimum and latest OpenClaw
+        working-directory: plugin
+        run: |
+          npm install --prefix "$RUNNER_TEMP/openclaw-current" --ignore-scripts --no-audit --no-fund openclaw@latest
+          for entry in "$(npm root --global)/openclaw/openclaw.mjs" "$RUNNER_TEMP/openclaw-current/node_modules/openclaw/openclaw.mjs"; do
+            node "$entry" --version
+            node test/activation.mjs "$entry"
+            node test/onboarding.mjs "$entry"
+            node test/onboarding.mjs "$entry" chatgpt
+            node test/onboarding.mjs "$entry" grok
+          done

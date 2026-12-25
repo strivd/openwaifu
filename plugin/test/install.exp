@@ -1,0 +1,28 @@
+# Only used with fresh.mjs and its disposable profile and loopback registry.
+set timeout 45
+set stty_init "rows 36 columns 110"
+proc see {text} {
+  expect {
+    -exact $text {}
+    timeout { puts stderr "Timed out waiting for $text"; exit 1 }
+    eof { puts stderr "Prompt ended before $text"; exit 1 }
+  }
+}
+spawn -noecho npx --yes openwaifu@latest install
+if {[lindex $argv 0] eq "cancel"} {
+  see "1 ChatGPT, 2 Grok, Enter cancels."
+  send "\r"
+  expect eof
+  exit [lindex [wait] 3]
+}
+see "Install @strivd/openwaifu in this profile?"
+send "y\r"
+see "Install this non-ClawHub plugin source?"
+send "y\r"
+see "Accept these capabilities and install"
+send "y\r"
+see "OpenWaifu native host ready"
+see "automatic startup at login or boot?"
+send "n\r"
+expect eof
+exit [lindex [wait] 3]
