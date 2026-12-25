@@ -25,14 +25,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: mobile-release
-  cancel-in-progress: false
-
 jobs:
   build:
     if: github.repository == 'strivd/openwaifu' && github.ref == 'refs/heads/main'
     environment: mobile-release
+    concurrency:
+      group: mobile-release-${{ matrix.platform }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
