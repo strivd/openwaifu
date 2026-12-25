@@ -1,6 +1,12 @@
 # OpenWaifu
 
-Private staging build. Connect an iPhone or Android phone to any number of OpenClaw hosts over Iroh. Each host has its own page, conversation and local display preferences. OpenClaw supplies the agent, model, memory, tools and permissions.
+OpenWaifu connects your iPhone or Android phone to one or more OpenClaw hosts over Iroh. Each host has its own page, conversation and local display preferences. OpenClaw supplies the agent, model, memory, tools and permissions.
+
+## Before building the phone app
+
+The repository includes Hiyori and Ren, the six abstract avatars, eight spoken introductions and both voice presets. Follow the [NeuTTS setup](mobile/README.md#native-speech-setup) once on the build computer. Native sync verifies and copies the model weights and language data into the app so the phone can speak offline.
+
+A fresh launcher install sets the Gateway’s hosted relay. A phone built without Firebase configuration supports direct chat but cannot receive remote push. For notifications, follow the [phone setup](mobile/README.md#optional-notifications) and [Gateway setup](plugin/README.md#optional-notifications). Use matching Firebase client files and relay settings, configure APNs on iOS, and enable notifications on the phone.
 
 ## First run
 
@@ -34,12 +40,19 @@ The plugin runs on the user's computer and relies on the user's OpenClaw configu
 | [packages/companion](packages/companion/) | Shared UI, motion, pairing, capture and conversation client |
 | [plugin](plugin/) | OpenClaw CLI, host, Iroh transport and C interface |
 | [relay](relay/) | Optional self-hosted notification Worker |
-| [Assets/Avatars](Assets/Avatars/) | Runtime models and distribution notes |
+| [Assets/Avatars](Assets/Avatars/) | Hiyori and Ren runtime models and distribution notes |
+| [website](website/) | Landing page, app tour and GitHub Pages build |
 
 The [wire protocol](PROTOCOL.md) describes what the host and phone accept. For proactive messages use the [OpenClaw channel](plugin/README.md).
+
+## Contributing
+
+Start with [the contributor guide](CONTRIBUTING.md) for local setup and checks. Report sensitive issues privately using [the security policy](SECURITY.md).
+
+The app source includes Hiyori and Ren, eight voice previews and two local speech presets. The launcher, plugin and native host npm packages exclude these app assets. The [Apache-2.0 license](LICENSE) covers project-owned code. See [NOTICE.md](NOTICE.md) for separate asset and dependency terms.
 
 ## Verify
 
 Use Node 24, npm, stable Rust and the native build tools required by your platform. From the repository root, run `./scripts/verify.sh` for package checks, mobile tests and production build, plugin and Iroh tests, and local Worker tests. Run `./scripts/verify.sh --cli` with the matching OpenClaw command installed to test terminal QR decoding, installation and revocation in a disposable profile.
 
-The first build downloads dependencies and the Live2D runtime. Build outputs and credentials stay outside source control. Keep this repository private pending the independent source and asset license review. See [notices](NOTICE.md).
+The first build downloads dependencies and the Live2D runtime. Build outputs and credentials stay outside source control. Use the [release checklist](OPEN_SOURCE_PLAN.md) before distributing source, app builds or npm packages.

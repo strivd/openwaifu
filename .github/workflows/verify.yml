@@ -1,17 +1,64 @@
 name: Verify community build
 on:
   workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - run: node scripts/scan-secrets.mjs
+      - run: node --test scripts/release.test.mjs
+      - run: ./scripts/verify-source.sh
+      - run: |
+          for project in mobile relay website; do
+            (cd "$project" && npm audit --package-lock-only --audit-level=high)
+          done
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - run: rustup default stable
+      - name: Audit locked Rust dependencies
+        working-directory: plugin/transport
+        run: |
+          tool=cargo-audit-x86_64-unknown-linux-gnu-v0.23.0
+          curl -fsSL --proto '=https' --retry 2 "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/$tool.tgz" -o "$RUNNER_TEMP/audit.tgz"
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  $RUNNER_TEMP/audit.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/audit.tgz" -C "$RUNNER_TEMP" "$tool/cargo-audit"
+          "$RUNNER_TEMP/$tool/cargo-audit" audit
+      - run: npm test
+        working-directory: plugin
+      - run: node scripts/build-npm-host.mjs
+      - run: npm run pack:plugin && npm run pack:host && npm run test:packages
+        working-directory: plugin
+      - run: node scripts/check-npm.mjs
   verify:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
       - run: rustup default stable

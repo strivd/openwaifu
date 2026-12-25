@@ -1,0 +1,16 @@
+{
+  "name": "openwaifu-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node test/check-dist.mjs",
+    "preview": "vite preview",
+    "test": "node --test test/pages.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "8.4.3"
+  }
+}

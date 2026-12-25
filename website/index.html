@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0b">
+    <meta
+      name="description"
+      content="Meet Hiyori and Ren in OpenWaifu, an animated companion for your OpenClaw agent. Take the app tour and learn how to pair your phone.">
+    <title>OpenWaifu</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body id="top" data-skin="carbon">
+    <a href="#main" class="skip">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <clipPath id="slot" clipPathUnits="userSpaceOnUse">
+          <rect x="-3" y="104" width="509" height="104" />
+        </clipPath>
+      </defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M4 15a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h7a3 3 0 0 1 2 1" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l12-8Z" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+    </svg>
+    <main id="main" tabindex="-1">
+      <section class="poster rest" aria-label="OpenWaifu home">
+        <div class="frame">
+          <div class="scenery" data-sky="moonrise" aria-hidden="true">
+            <div class="cosmos"></div>
+            <div class="metal">
+              <div class="dial">
+                <svg
+                  class="phase"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  viewBox="0 0 500 500"
+                >
+                  <path d="M333 38A225 225 0 1 0 454 345A211 211 0 0 1 333 38Z" />
+                  <path fill="none" stroke="#fff" stroke-width=".9" d="M333 38A225 225 0 1 0 454 345" />
+                </svg>
+                <div class="orbit one"><em></em></div>
+                <div class="orbit two"><em></em></div>
+                <span class="reflection"></span>
+              </div>
+            </div>
+            <div class="glare"></div>
+          </div>
+          <div class="scenery" data-sky="carbon" aria-hidden="true">
+            <div class="terrain"></div>
+            <div class="lights"></div>
+            <div class="metal">
+              <div class="dial">
+                <span class="rim"></span>
+                <span class="hand"></span>
+                <span class="reflection"></span>
+              </div>
+            </div>
+            <div class="glare"></div>
+          </div>
+          <div class="bridge" aria-hidden="true"><i></i></div>
+          <div class="edge-fade"></div>
+          <div class="banner">
+            <a class="home" href="#top" aria-label="Back to top">
+              <img alt="" width="44" src="/assets/mark.svg">
+            </a>
+            <nav class="nav" aria-label="Main">
+              <a href="#tour">App tour</a>
+              <a href="#install">Install</a>
+              <a href="#faq">FAQ</a>
+            </nav>
+            <button type="button" class="tilt" aria-label="Tilt background" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="2.5" transform="rotate(17 12 12)" />
+                <path d="M3 6Q1 10 2 14M21 18q2-4 1-8" />
+              </svg>
+              <span>Tilt</span>
+            </button>
+          </div>
+          <div role="status" class="notice"></div>
+          <div class="character">
+            <div class="portrait" data-person="hiyori">
+              <img class="figure" src="/assets/hiyori.webp" data-loop="assets/hiyori.avif" alt="Hiyori" fetchpriority="high">
+            </div>
+            <div class="portrait" data-person="ren" hidden>
+              <img
+                class="figure"
+                src="/assets/ren.webp"
+                data-loop="assets/ren.avif"
+                alt="Ren">
+            </div>
+            <div class="people" role="group" aria-label="Choose a companion" hidden>
+              <i class="slide" aria-hidden="true"></i>
+              <button type="button" data-select="hiyori" aria-pressed="true">
+                <span><img src="/assets/hiyori-icon.webp" alt=""></span>
+                Hiyori
+              </button>
+              <button type="button" data-select="ren" aria-pressed="false">
+                <span><img src="/assets/ren-icon.webp" alt=""></span>
+                Ren
+              </button>
+            </div>
+          </div>
+          <div class="copy">
+            <h1 id="headline" aria-live="polite">
+              <span class="sr">OpenWaifu</span>
+              <svg
+                class="logotype"
+                aria-hidden="true"
+                data-title="hiyori"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 536 217"
+              >
+                <g transform="translate(44 3) skewX(-11)" fill="#acafb4" fill-rule="evenodd">
+                  <g class="cap">
+                    <path d="M23 0H110V78L88 100H0V22ZM35 27V74H75V27Z" />
+                    <path d="M116 0H220V56L200 76H151V100H116ZM151 26V50H186V26Z" />
+                    <path d="M226 0H318L309 26H260V38H308V61H260V74H318L309 100H226Z" />
+                    <path d="M324 0H358L399 49V0H432V100H399L357 51V100H324Z" />
+                  </g>
+                  <g clip-path="url(#slot)">
+                    <g class="lower" fill="#f2f3f4" transform="translate(0 106)">
+                      <path d="M0 0H34L44 55L57 14H81L94 55L106 0H142L111 100H81L69 64L57 100H24Z" />
+                      <path d="M151 0H201L239 100H203L198 84H158L152 100H117ZM166 59H190L178 26Z" />
+                      <path d="M244 0H280V100H244Z" />
+                      <path d="M287 0H380L371 28H322V42H369V68H322V100H287Z" />
+                      <path d="M383 0H418V73H456V0H491V78L469 100H404L383 79Z" />
+                    </g>
+                  </g>
+                </g>
+                <path
+                  class="motif"
+                  fill="#f9f9fd"
+                  d="M502 0C504 19 509 24 526 27 508 30 505 34 502 55 499 34 495 30 478 27 495 24 499 19 502 0ZM475 51C477 62 479 64 488 66 479 68 477 70 475 81 473 70 471 68 462 66 471 64 473 62 475 51Z"
+                />
+              </svg>
+              <svg
+                class="logotype inactive"
+                aria-hidden="true"
+                data-title="ren"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 536 217"
+              >
+                <g class="upper" transform="translate(44 3) skewX(-11)" fill="#acafb4" fill-rule="evenodd">
+                  <g class="cap">
+                    <path d="M23 0H110V78L88 100H0V22ZM35 27V74H75V27Z" />
+                    <path d="M116 0H220V56L200 76H151V100H116ZM151 26V50H186V26Z" />
+                    <path d="M226 0H318L309 26H260V38H308V61H260V74H318L309 100H226Z" />
+                    <path d="M324 0H358L399 49V0H432V100H399L357 51V100H324Z" />
+                  </g>
+                  <g clip-path="url(#slot)">
+                    <g class="lower" fill="#f2f3f4" transform="translate(0 106) scale(.595 1)">
+                      <path d="M0 0H31V37H64V0H95V100H64V63H31V100H0Z" />
+                      <path d="M102 0H133V73H166V0H197V78L175 100H123L102 79Z" />
+                      <path
+                        d="M225 0H294L286 26H235V38H277L294 55V79L273 100H203L211 74H262V62H220L204 46V21Z"
+                      />
+                      <path
+                        d="M301 0H377L394 17V40L383 50L396 62V81L377 100H301ZM332 24V39H363V24ZM332 61V76H365V61Z"
+                      />
+                      <path d="M430 0H477L505 100H473L469 84H437L433 100H400ZM443 60H463L453 26Z" />
+                      <path d="M510 0H540L576 48V0H606V100H576L540 52V100H510Z" />
+                      <path d="M613 0H689L710 21V79L689 100H613ZM645 26V74H678V26Z" />
+                      <path d="M740 0H825V78L803 100H718V22ZM752 27V74H791V27Z" />
+                    </g>
+                  </g>
+                </g>
+                <g class="motif">
+                  <g transform="translate(91 7) scale(.825)">
+                    <path fill="currentColor" d="M514 9a35 35 0 1 0 11 57Q478 69 514 9Z" />
+                    <path fill="#fff" d="M521 17q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13Z" />
+                  </g>
+                </g>
+              </svg>
+              <span class="flare" aria-hidden="true"></span>
+            </h1>
+            <p class="tagline">Your OpenClaw agent, animated.</p>
+            <div class="status" role="group" aria-label="App and source code availability">
+              <a class="platform" href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md#ios">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M12.1 5.7C11.8 3.2 14 .8 16.6.5c.2 2.5-1.9 5.2-4.5 5.2ZM20.5 8.4c-3.9 2.2-3.5 7.1.7 8.8-.5 1.5-1.2 2.8-2.2 4.1-1 1.4-1.9 2.3-3.5 2.2-1.2-.1-2.1-.9-3.7-.9-1.6 0-2.5.9-3.9.9-1.5.1-2.5-1.3-3.5-2.7C1.6 16.7.8 11.4 3 8.3 4.3 6.5 6.2 5.7 8.1 6c1.3.1 2.8 1.1 3.7 1.1.9 0 2.6-1.3 4.7-1.2 1.4.1 3 .7 4 2.5Z"
+                  />
+                </svg>
+                <span>
+                  <strong>iOS</strong>
+                  <small>Build guide</small>
+                </span>
+              </a>
+              <a class="platform" href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md#android">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.2"
+                    d="M4.8 4.7 7.3 9m11.9-4.3L16.7 9"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    d="M.5 18.2a11.52 11.52 0 0 1 23 0H.5Zm6.15-3.26a1.18 1.18 0 1 0 0-2.36 1.18 1.18 0 0 0 0 2.36Zm10.7 0a1.18 1.18 0 1 0 0-2.36 1.18 1.18 0 0 0 0 2.36Z"
+                  />
+                </svg>
+                <span>
+                  <strong>Android</strong>
+                  <small>Build guide</small>
+                </span>
+              </a>
+              <a class="platform" href="https://github.com/strivd/openwaifu">
+                <svg aria-hidden="true" viewBox="0 0 16 16">
+                  <path
+                    fill-rule="evenodd"
+                    d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z"
+                  />
+                </svg>
+                <span>
+                  <strong>GitHub</strong>
+                  <small>Source code</small>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="setup" id="install" aria-labelledby="setup-title">
+        <div class="setup-grid">
+          <div class="setup-intro">
+            <h2 id="setup-title">Install the plugin</h2>
+            <p>
+              Run these commands on the computer that hosts your OpenClaw Gateway.
+              Use the same account and profile as your agent.
+              <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#build-and-install">Read the installation guide</a>.
+            </p>
+          </div>
+          <div class="shell">
+            <div class="shell-head">
+              <span class="shell-name">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m6 9 3 3-3 3m6 0h5" />
+                </svg>
+                Terminal
+              </span>
+              <div class="switch" hidden role="group" aria-label="Plugin install method">
+                <button type="button" data-method="source" aria-pressed="true">Source</button>
+                <button type="button" data-method="npm" aria-pressed="false">npm</button>
+              </div>
+            </div>
+            <div class="install-path" aria-live="polite">
+              <div data-instructions="source">
+                <p>
+                  On macOS or Linux, start in the repository root with Node.js 24, npm and stable Rust.
+                  For Windows, follow the <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#from-source">PowerShell instructions</a>.
+                </p>
+                <div class="cmd">
+                  <code>cd plugin &amp;&amp; npm run build &amp;&amp;
+dir=$(mktemp -d) &amp;&amp;
+pkg=$(npm pack --silent --pack-destination "$dir") &amp;&amp;
+openclaw plugins install "$dir/$pkg"</code>
+                  <button type="button" hidden aria-label="Copy source install commands">
+                    <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
+                    <svg class="done" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m4 12 5 5L20 6" />
+                    </svg>
+                  </button>
+                  <span role="status"></span>
+                </div>
+              </div>
+              <div data-instructions="npm" hidden>
+                <p>
+                  Use Node.js 24 or later. Run this only if your registry carries the
+                  <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#npm-launcher">official OpenWaifu packages</a>.
+                  Otherwise, choose Source.
+                </p>
+                <div class="cmd">
+                  <code>npx openwaifu install</code>
+                  <button type="button" hidden aria-label="Copy npm install command">
+                    <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
+                    <svg class="done" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m4 12 5 5L20 6" />
+                    </svg>
+                  </button>
+                  <span role="status"></span>
+                </div>
+              </div>
+            </div>
+            <div class="cmd">
+              <code>openclaw openwaifu doctor</code>
+              <button type="button" hidden aria-label="Copy plugin check command">
+                <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
+                <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+              </button>
+              <span role="status"></span>
+            </div>
+            <div class="cmd">
+              <code>openclaw openwaifu pair</code>
+              <button type="button" hidden aria-label="Copy pairing command">
+                <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
+                <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+              </button>
+              <span role="status"></span>
+            </div>
+          </div>
+          <div class="setup-end">
+            <p>
+              Review the installation prompts. If OpenClaw requests a restart, restart the Gateway.
+              Check the native host with <code>doctor</code>, then run the pairing command for a QR code.
+            </p>
+            <details id="pairing">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5" />
+                  <path d="M7 7h3v3H7zm7 0h3v3h-3zM7 14h3v3H7zm7 0v3h3" />
+                </svg>
+                Scan with OpenWaifu
+              </summary>
+              <p>
+                Open the app on your phone, choose an avatar and tap <strong>Scan QR code</strong>.
+                Allow camera access when prompted.
+              </p>
+              <p>
+                Scan the entire code and its white border within five minutes. Keep the code private. It
+                grants access to your agent and its tools. Keep your computer awake while you chat.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="wrap tour" id="tour" aria-labelledby="tour-title">
+        <div class="intro" id="features">
+          <h2 id="tour-title">Inside OpenWaifu</h2>
+          <p>
+            See how Hiyori and Ren handle voice, photos and chat. These demos use sample conversations
+            and a simulated camera feed.
+          </p>
+        </div>
+        <div class="demo">
+          <button type="button" aria-label="Previous feature" hidden>
+            <svg class="prev" aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+          <div class="device">
+            <a class="screen" href="assets/screens/hiyori.webp" aria-label="Enlarge the app demo">
+              <span class="footage">
+                <img
+                  src="/assets/screens/hiyori.webp"
+                  width="828"
+                  height="1794"
+                  loading="lazy"
+                  alt="Hiyori in Nightfall with the camera button and message field below.">
+                <video muted loop playsinline preload="none" aria-hidden="true"></video>
+              </span>
+            </a>
+            <div class="demo-tools">
+              <button type="button" class="playback" aria-label="Play demo" hidden>
+                <svg aria-hidden="true"><use href="#play" /></svg>
+              </button>
+              <a class="enlarge" href="assets/screens/hiyori.webp">
+                <span>Hiyori</span>
+                <svg aria-hidden="true"><use href="#expand" /></svg>
+              </a>
+            </div>
+          </div>
+          <button type="button" aria-label="Next feature" hidden>
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div class="chapters">
+          <a
+            href="assets/screens/hiyori.webp"
+            data-title="Hiyori"
+            data-video="assets/screens/hiyori.mp4"
+            data-alt="Hiyori listens to a question about tonight. Her reply appears word by word as she suggests hot chocolate and a walk by Moon Lake."
+          >
+            <h3>Talk to Hiyori</h3>
+            <p>
+              Press and hold the portrait. When “Listening” appears, speak and release to send.
+              You can also type a message.
+            </p>
+          </a>
+          <a
+            href="assets/screens/ren.webp"
+            data-title="Ren"
+            data-video="assets/screens/ren.mp4"
+            data-alt="The camera pans across a city skyline. Asked which colors stand out, Ren replies “Neon red and electric blue.”"
+          >
+            <h3>Ask about a photo</h3>
+            <p>
+              Hold the camera button, frame a shot, and ask a question. Release silently to attach the photo
+              and type your question later.
+            </p>
+          </a>
+          <a
+            href="assets/screens/chat.webp"
+            data-title="Chat"
+            data-video="assets/screens/chat.mp4"
+            data-alt="Scrolling through Chat reveals a packing checklist and a timetable for an evening at Moon Lake."
+          >
+            <h3>Read the full answer</h3>
+            <p>
+              Tap Chat to revisit an answer. OpenWaifu keeps tables, checklists, and code readable, even on a
+              small screen.
+            </p>
+          </a>
+        </div>
+      </section>
+      <section class="wrap split faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="answers">
+          <details open>
+            <summary>Can I download OpenWaifu?</summary>
+            <p>
+              You can <a href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md">build the app for iOS or Android</a> from source.
+              The source includes Hiyori, Ren, six Canvas avatars and two voice presets. Follow the
+              <a href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md#native-speech-setup">NeuTTS setup</a>
+              to bundle offline speech. See the
+              <a href="https://github.com/strivd/openwaifu/blob/main/Assets/Avatars/README.md#redistribution">character credits</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Can I add my own character?</summary>
+            <p>
+              You can preview your own Live2D model in Ren’s slot and rebuild the app. The picker currently
+              has two fixed Live2D slots.
+              <a href="https://github.com/strivd/openwaifu/blob/main/Assets/Avatars/README.md#preview-your-own-live2d-export">Try your own model</a>.
+            </p>
+          </details>
+          <details>
+            <summary>What if I’m new to OpenClaw?</summary>
+            <p>
+              With the plugin installed, run
+              <code>openclaw openwaifu onboard</code>
+              to start the OpenClaw setup wizard. It shows a pairing code when you finish.
+            </p>
+          </details>
+          <details>
+            <summary>What if the QR code won’t scan?</summary>
+            <p>
+              Widen your terminal so you can see the entire code. On a Mac, run
+              <code>openclaw openwaifu pair --open</code>
+              to open a larger window. Each code works once. A new code replaces the previous one.
+            </p>
+          </details>
+          <details>
+            <summary>Where do my messages and photos go?</summary>
+            <p>
+              They travel over an encrypted Iroh connection to your OpenClaw Gateway. OpenClaw can pass them
+              to your chosen model provider. For photos, choose a model that accepts images.
+            </p>
+          </details>
+          <details>
+            <summary>How does voice work?</summary>
+            <p>
+              Your phone’s speech service handles dictation and may process audio remotely.
+              Speech-enabled builds can read replies on either platform using local voices.
+              If you enable Fish Audio, it receives the reply text and may charge for playback.
+            </p>
+          </details>
+          <details>
+            <summary>What shows up in notifications?</summary>
+            <p>
+              When notifications are enabled, reply previews can travel through the notification relay and
+              push services and appear on your lock screen. Use your phone’s notification settings to control
+              previews.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top">
+        <img src="/assets/mark.svg" alt="" width="36" height="36">
+        OpenWaifu
+      </a>
+      <a class="link" href="#top">
+        Back to top
+        <svg class="up" aria-hidden="true"><use href="#arrow" /></svg>
+      </a>
+    </footer>
+    <dialog aria-label="App demos">
+      <form method="dialog">
+        <button type="submit" aria-label="Close demos">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </form>
+      <div class="preview"></div>
+      <div class="controls">
+        <button type="button" aria-label="Previous demo">
+          <svg class="prev" aria-hidden="true"><use href="#arrow" /></svg>
+        </button>
+        <button type="button" class="playback" aria-label="Play demo" hidden>
+          <svg aria-hidden="true"><use href="#play" /></svg>
+        </button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Next demo">
+          <svg aria-hidden="true"><use href="#arrow" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

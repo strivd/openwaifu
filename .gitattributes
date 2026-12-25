@@ -1,0 +1,11 @@
+# The aggregate npm job compares license files byte for byte across platforms.
+/LICENSE text eol=lf
+/plugin/LICENSE text eol=lf
+/plugin/NOTICE text eol=lf
+# Preserve the reviewed bytes used by release builds.
+/Assets/Avatars/Live2D/**/*.json text eol=lf
+/mobile/src/voices/*.json text eol=lf
+/mobile/src/voices/*.wav binary
+/mobile/native/speech/*.mtv binary
+/mobile/native/speech/Hiyori.txt text eol=lf
+/mobile/native/speech/Ren.txt text eol=lf
