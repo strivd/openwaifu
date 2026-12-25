@@ -1,6 +1,6 @@
 # OpenWaifu website
 
-The landing page is a standalone Vite project. It uses HTML, CSS and JavaScript with rendered portraits and silent demo videos. You can work on it without OpenClaw, Rust, the mobile SDKs or a Live2D export.
+The landing page is a Vite project that shares the [launcher icon](../mobile/mark.svg) with the mobile app. It uses HTML, CSS and JavaScript with rendered portraits and silent demo videos. You can work on it without OpenClaw, Rust, the mobile SDKs or a Live2D export.
 
 ## Run locally
 
@@ -12,7 +12,9 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Edit [index.html](index.html) for the copy, links and install commands. The JavaScript modules handle the [character switcher and parallax](src/hero.js), [app tour](src/screens.js) and [installer tabs and copy buttons](src/install.js).
+Open the URL printed by Vite. Edit [index.html](index.html) for the copy, links and install commands. **New install** shows the same install command as the app. **Already installed** displays the pairing command for the selected character. Replace the suggested name with your agent ID if needed.
+
+The JavaScript modules handle the [character switcher and parallax](src/hero.js), [app tour](src/screens.js) and [installer tabs and copy buttons](src/install.js).
 
 ## Check the production build
 
@@ -35,7 +37,7 @@ Vite uses a [relative base](https://vite.dev/guide/build.html#relative-base) so 
 2. In the repository's **Settings → Pages**, choose **GitHub Actions** as the publishing source. See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 3. Once the [website workflow](../.github/workflows/pages.yml) is on `main`, open **Actions → OpenWaifu website → Run workflow** and select `main`. The deployment job reports the published URL.
 
-Pull requests that change the website or its workflow build and test the page. With Pages enabled, pushes to `main` that change those paths deploy only `website/dist/`. The workflow checks out the website directory and has no mobile or npm publishing steps.
+Pull requests that change the website, app icon or Pages workflow build and test the page. With Pages enabled, pushes to `main` that change those paths deploy only `website/dist/`. The workflow checks out the website directory and the mobile app icon. It has no mobile build or npm publishing steps.
 
 ## Domain routing
 
@@ -45,7 +47,7 @@ The [Cloudflare Worker](cloudflare/site.mjs) serves the GitHub Pages project at 
 
 The usual Pages deployment updates both sites. Only changes to the proxy require a separate deployment. From `website/`, sign in to the account that manages both zones and run `npx wrangler@4.173.1 deploy --config cloudflare/site.toml`. The [configuration](cloudflare/site.toml) declares both custom domains. Keep those routes separate from the notification relay.
 
-Use `?companion=ren` or `?companion=hiyori` to override the initial selection, including in local previews. For example, `/openwaifu/?companion=ren#npm` opens the Ren page with the npm installation tab selected. The app and CLI are named OpenWaifu for both characters.
+Use `?companion=ren` or `?companion=hiyori` to override the initial selection, including in local previews. For example, `/openwaifu/?companion=ren#npm` opens the Ren page with **New install** selected. The app and CLI are named OpenWaifu for both characters.
 
 ## Site assets
 

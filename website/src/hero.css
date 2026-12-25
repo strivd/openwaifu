@@ -742,15 +742,15 @@
   .poster .banner {
     display: contents;
   }
-  .poster .home,
   .poster .nav,
   .poster .banner .tilt span {
     display: none;
   }
+  .poster .home,
   .poster .banner .tilt {
     position: absolute;
     z-index: 3;
-    right: clamp(3px, calc(10cqw - 29px), 24px);
+    --edge: clamp(3px, calc(10cqw - 29px), 24px);
     top: calc(var(--controls-top) + var(--switch-height) * 0.5);
     transform: translateY(-50%);
     width: 44px;
@@ -758,6 +758,12 @@
     margin: 0;
     padding: 0;
     justify-content: center;
+  }
+  .poster .home {
+    left: var(--edge);
+  }
+  .poster .banner .tilt {
+    right: var(--edge);
     font-size: 17px;
     border-color: transparent;
     color: #d6d8df;

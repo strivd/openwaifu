@@ -286,11 +286,16 @@ video.ready {
   border-top: 1px solid var(--line);
   padding-block: 1.25rem;
 }
-.chapters a:last-child {
+.chapters a:last-of-type {
   border-bottom: 1px solid var(--line);
 }
 .chapters p {
   margin-top: 0.6rem;
+}
+.chapters small {
+  display: block;
+  color: var(--muted);
+  margin-top: 1rem;
 }
 .chapters a[aria-current] {
   padding-right: 2.2rem;
@@ -550,27 +555,22 @@ dialog button:focus-visible {
   border-block: 1px solid #ffffff1c;
 }
 .setup-grid {
-  max-width: 1440px;
-  margin: auto;
-  padding: clamp(38px, 5.4cqw, 88px) 6%;
+  margin-inline: var(--gutter);
+  padding-block: clamp(38px, 5.4cqw, 88px);
   display: grid;
-  align-items: start;
-  grid-template-columns: 38% minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas: 'intro shell' 'finish shell';
   column-gap: 6%;
-  grid-template-rows: auto 1fr;
 }
 .setup-intro {
   grid-area: intro;
 }
 .setup h2 {
-  font-size: clamp(38px, 4.5cqw, 75px);
-  letter-spacing: -0.028em;
+  font-size: clamp(38px, 4.5cqw, 65px);
   line-height: 1.03;
-  text-wrap: balance;
 }
 .setup p {
-  font-size: clamp(15px, 1.21cqw, 19px);
+  font-size: clamp(15px, 1.19cqw, 18px);
   color: var(--muted);
   line-height: 1.57;
   letter-spacing: -0.01em;
@@ -583,269 +583,154 @@ dialog button:focus-visible {
   text-underline-offset: 0.2em;
 }
 .setup-intro p {
-  margin-top: 1.06em;
+  margin-top: 1em;
   color: #e8e9eb;
   font-weight: 520;
 }
 .setup-end {
   grid-area: finish;
-  padding-top: 0.87em;
+  padding-top: 0.2em;
 }
-.setup-end details {
-  border: 0;
-  margin-top: 1.08em;
+.setup .guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.5em;
+  margin-top: 1.05em;
+  font-size: clamp(14px, 1.07cqw, 16px);
+  font-weight: 650;
 }
-.setup-end summary {
-  justify-content: flex-start;
-  gap: 0.6em;
-  padding: 0.4em 0;
-  font-size: clamp(15px, 1.22cqw, 19px);
-}
-.setup-end summary svg {
-  width: 1.34em;
-  height: 1.34em;
-  stroke-width: 1.85;
-  stroke-linecap: round;
-}
-.setup-end summary::after {
-  content: '';
-  border-bottom: 1.7px solid;
-  border-right: 1.7px solid;
-  transform: rotate(45deg);
-  width: 0.34em;
-  height: 0.34em;
-  margin: -0.15em 0 0 0.14em;
-}
-.setup-end details[open] summary::after {
-  transform: rotate(225deg);
-  margin-top: 0.15em;
-}
-.setup-end details p {
-  font-size: 0.93rem;
-  margin-top: 0.7em;
-}
+
+/* PairCommands on the phone, using the active site's accent. */
 .shell {
   grid-area: shell;
-  align-self: start;
-  border-radius: 17px;
-  border: 1px solid #ffffff2e;
+  position: relative;
+  align-self: center;
+  scroll-margin-top: 10rem;
+  border-radius: 15px;
+  border: 1px solid #ffffff2b;
+  background: color-mix(in srgb, var(--night) 72%, transparent);
   box-shadow: 0 18px 42px #0003;
-  background: #0a0b0d;
-  min-width: 0;
-  overflow: hidden;
 }
-.shell-head,
-.shell-name,
-.shell .switch,
+.install-tabs {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  padding: 2px;
+  background: #ffffff07;
+  border-radius: 14px 14px 0 0;
+}
+.install-tabs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px auto 5px 5px;
+  width: calc(50% - 5px);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--brand) 12%, #ffffff19);
+  box-shadow: 0 2px 4px #0003, inset 0 1px #ffffff0e;
+  transition: transform 0.22s cubic-bezier(.2, .7, .3, 1);
+}
+.install-tabs:has([data-method='pair'][aria-pressed='true'])::before {
+  transform: translateX(100%);
+}
+.install-tabs button {
+  flex: 1;
+  min-height: clamp(44px, 4cqw, 56px);
+  border-radius: 12px;
+  font-size: clamp(13.5px, 1.22cqw, 18px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--brand) 15%, #e1e5ec);
+}
+.install-tabs button[aria-pressed='true'] {
+  color: white;
+  font-weight: 750;
+}
+.install-tabs button[aria-pressed='false']:hover,
+.cmd button:hover {
+  background: #ffffff0c;
+}
+.shell button:focus-visible {
+  outline-offset: -2px;
+}
 .cmd {
   display: flex;
   align-items: center;
-}
-.shell-head {
-  border-bottom: 1px solid #ffffff1a;
-  min-height: 58px;
-  padding: 9px 14px 9px 22px;
   justify-content: space-between;
-  gap: 6px;
-  background: linear-gradient(120deg, #25262a, #1c1e21);
-}
-.shell-name {
-  gap: 9px;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  font-weight: 710;
-  color: #e5e6e8;
-}
-.shell-name svg {
-  width: 1.4em;
-  height: 1.4em;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-}
-.shell .switch {
-  font-size: 13px;
-  font-weight: 660;
-  background: #090a0c95;
-  border: 1px solid #ffffff18;
-  border-radius: 10px;
-  padding: 3px;
-}
-.shell .switch button {
-  border-radius: 7px;
-  padding: 5px 13px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.shell .switch button[aria-pressed='true'] {
-  color: #111215;
-  background: #eff0f2;
-}
-.shell .switch button[aria-pressed='false']:hover {
-  color: white;
-  background: #ffffff10;
-}
-.shell .switch button:focus-visible {
-  outline-offset: 0;
-}
-.shell .install-path p {
-  font-size: clamp(14px, 1.05cqw, 16px);
-  text-wrap: balance;
-  margin: 18px 22px 0;
-  line-height: 1.5;
-}
-.shell .cmd {
-  margin-inline: 21px 13px;
-  gap: 10px;
-  min-height: 61px;
-  position: relative;
-  border-top: 1px solid #ffffff19;
-}
-.shell .install-path .cmd {
-  border-top: 0;
-}
-.shell .cmd::before {
-  content: '$';
-  font:
-    500 clamp(14px, 1.1cqw, 17px) / 1.55 ui-monospace,
-    monospace;
-  user-select: none;
-  color: #9a9ca4;
-  align-self: flex-start;
-  padding-block: 19px;
+  gap: 4px;
+  padding: 5px 5px 5px clamp(16px, 1.75cqw, 26px);
+  min-height: clamp(56px, 5.6cqw, 80px);
+  border-top: 1px solid #ffffff1a;
 }
 .cmd code {
-  min-width: 0;
-  flex: 1;
-  color: #f2f3f5;
-  white-space: pre-wrap;
+  font: clamp(15px, 1.45cqw, 21px)/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink);
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
-  font:
-    500 clamp(13px, 1.12cqw, 17px) / 1.6 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
-  letter-spacing: -0.021em;
-  padding-block: 18px;
-  user-select: all;
   -webkit-user-select: all;
+  user-select: all;
+}
+.cmd code::before {
+  content: '$ ';
+  color: var(--brand);
+}
+.cmd b,
+.cmd button.copied {
+  color: var(--brand);
 }
 .cmd button {
   display: grid;
   place-items: center;
-  border-radius: 9px;
-  color: #bfc1c8;
-  width: 44px;
-  height: 44px;
+  border-radius: 12px;
+  color: color-mix(in srgb, var(--brand) 25%, #bac0c6);
+  width: clamp(44px, 4.1cqw, 58px);
+  aspect-ratio: 1;
   flex-shrink: 0;
-  position: relative;
 }
 .cmd button svg {
-  width: 18px;
-  height: 18px;
+  font-size: clamp(19px, 1.6cqw, 24px);
+  width: 1em;
+  height: 1em;
   stroke-linecap: round;
-  stroke-width: 1.85;
-}
-.cmd button:hover,
-.cmd button.copied {
-  color: white;
-  background: #ffffff12;
+  stroke-width: 1.75;
 }
 .cmd button:not(.copied) .done,
 .cmd button.copied .duplicate {
   display: none;
 }
-.cmd [role='status']:not(:empty) {
+.cmd [role='status'] {
   position: absolute;
-  z-index: 1;
-  right: 6px;
-  bottom: calc(50% + 22px);
+  top: 100%;
+  right: 8px;
   font-size: 12px;
-  font-weight: 670;
-  color: #121316;
-  background: #f3f4f5;
-  border-radius: 6px;
-  padding: 3px 9px;
+  line-height: 20px;
+  color: var(--brand);
 }
-@container setup (max-width:1023px) {
+
+@container setup (max-width: 880px) {
   .setup-grid {
     grid-template-columns: 100%;
     grid-template-areas: 'intro' 'shell' 'finish';
-    grid-template-rows: auto;
-    max-width: 840px;
+    max-width: 35rem;
+    margin-inline: auto;
+    width: 90%;
     padding-block: 32px;
+  }
+  .setup h2 {
+    font-size: clamp(29px, 9.12cqw, 43px);
   }
   .setup-intro p {
     margin: 0.6em 0 1.3em;
   }
   .setup-end {
-    padding-top: 1.15rem;
+    padding-top: 1.4rem;
   }
-  .setup-end details {
-    margin-top: 0.42rem;
+  .cmd code {
+    font-size: clamp(13px, 3.85cqw, 16px);
   }
-}
-@container setup (max-width:540px) {
-  .setup-grid {
-    padding-inline: 5%;
-    padding-block: 30px 26px;
-  }
-  .setup h2 {
-    font-size: clamp(29px, 9.12cqw, 43px);
-  }
-  .shell-head {
-    min-height: 52px;
-    padding: 7px 9px 7px 14px;
-  }
-  .shell-name {
-    gap: 6px;
-    font-size: 13px;
-  }
-  .shell .switch {
-    font-size: 12px;
-  }
-  .shell .switch button {
-    padding: 6px 10px;
-  }
-  .shell .install-path p {
-    margin: 14px 14px 0;
-    font-size: 13px;
-  }
-  .shell .cmd {
-    gap: 7px;
-    margin-inline: 14px 5px;
-    min-height: 54px;
-  }
-  .shell .cmd::before {
-    padding-block: 16px;
-    font-size: 13px;
-  }
-  .shell .cmd code {
-    padding-block: 16px;
-    font-size: clamp(12px, 3.3cqw, 14px);
-  }
-  .setup-end p,
-  .setup-intro p {
-    font-size: 14px;
-  }
-}
-@media (pointer: coarse) {
-  .shell .switch button {
-    min-height: 38px;
-  }
-  .setup-end summary {
-    min-height: 44px;
-  }
-}
-
-[data-skin='moonrise'] .shell .switch [aria-pressed='true'] {
-  background: var(--brand);
 }
 [data-skin='moonrise'] .setup {
   background: linear-gradient(112deg, var(--shade), #101113 89%);
-}
-[data-skin='moonrise'] .setup-end svg,
-[data-skin='moonrise'] .cmd::before {
-  color: var(--brand);
 }
 [data-skin='moonrise'] .demo::before {
   background:

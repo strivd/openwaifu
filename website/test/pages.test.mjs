@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 
@@ -11,7 +11,7 @@ const files = new Set(readdirSync(dist, { recursive: true }).map(name => name.re
 // server, external network or SPA fallback can conceal a broken Pages URL.
 for (const [entry, width, initial] of [
   ['https://openwaifu.app/', 1440, 'Hiyori'],
-  ['https://www.openwaifu.app/', 390, 'Hiyori'],
+  ['https://www.openwaifu.app/', 320, 'Hiyori'],
   ['https://openhusbando.app/', 1440, 'Ren'],
   ['https://www.openhusbando.app/', 390, 'Ren'],
   ['https://strivd.github.io/openwaifu/', 390, 'Hiyori'],
@@ -75,22 +75,50 @@ for (const [entry, width, initial] of [
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     if (width > 500) await page.locator(`[data-person="${initial.toLowerCase()}"].playing`).waitFor()
     else assert.equal(await page.locator('.loop').count(), 0)
+    const icon = await page.locator('link[rel=icon]').getAttribute('href')
+    assert.deepEqual(readFileSync(join(dist, icon)), readFileSync(join(dist, '../../mobile/mark.svg')))
+    for (const selector of ['.home img', 'footer .brand img']) {
+      assert.equal(await page.locator(selector).getAttribute('src'), icon)
+      assert.equal(await page.locator(selector).isVisible(), true)
+    }
+    const mark = await page.locator('.home').boundingBox()
+    const switcher = await page.locator('.people').boundingBox()
+    assert(mark.x + mark.width <= switcher.x)
+    const code = page.locator('.cmd code')
+    const status = page.locator('.cmd [role=status]')
+    const clipboard = () => page.evaluate(() => navigator.clipboard.readText())
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    assert.equal(await button('New install').getAttribute('aria-pressed'), 'true')
+    assert.equal(await code.textContent(), 'npx openwaifu install')
+    await button('Copy install command').click()
+    assert.equal(await clipboard(), 'npx openwaifu install')
+    await button('Already installed').click()
+    assert.equal(await status.innerText(), '')
+    async function checkPair(name) {
+      assert.equal(await button('Already installed').getAttribute('aria-pressed'), 'true')
+      assert.equal(await code.textContent(), 'openwaifu pair ' + name)
+      assert.equal(await code.locator('b').textContent(), name)
+      await button('Copy pairing command').click()
+      assert.equal(await clipboard(), 'openwaifu pair ' + name)
+      await status.getByText('Copied').waitFor()
+    }
+    await checkPair(initial.toLowerCase())
     if (initial === 'Ren') {
       await button('Hiyori').click()
       await checkChoice('Hiyori')
+      await checkPair('hiyori')
     }
     await button('Ren').click()
     await checkChoice('Ren')
 
-    assert.equal(await button('npm').getAttribute('aria-pressed'), 'true')
-    assert.equal(await button('Copy npm install command').isVisible(), true)
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-    await button('Copy npm install command').click()
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'npx openwaifu install')
-    await button('Source').click()
-    await button('Copy source install commands').waitFor()
+    await checkPair('ren')
+    await button('Already installed').press('ArrowLeft')
+    assert.equal(await code.textContent(), 'npx openwaifu install')
+    await button('New install').press('ArrowRight')
+    assert.equal(await code.textContent(), 'openwaifu pair ren')
     await page.goto(entry + '#npm')
-    await button('Copy npm install command').waitFor()
+    await button('Copy install command').waitFor()
+    assert.equal(await code.textContent(), 'npx openwaifu install')
     await page.goto(entry + '#pairing')
     await page.locator('#pairing[open]').waitFor()
 
@@ -101,7 +129,7 @@ for (const [entry, width, initial] of [
         await page.waitForFunction(() => document.querySelector('video').currentTime > 0)
         await button('Pause demo').click()
       }
-      await page.getByRole('heading', { name: 'Read the full answer' }).click()
+      await page.getByRole('heading', { name: 'Pick up the conversation' }).click()
     } else await button('Next feature').click()
     await page.getByRole('link', { name: 'Enlarge Chat demo' }).click()
     await page.locator('dialog[open]').waitFor()

@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#090a0b">
     <meta
       name="description"
-      content="Meet Hiyori and Ren, animated companions for your OpenClaw agent. Take the app tour and learn how to pair your phone.">
+      content="Bring your OpenClaw agent to life on your phone! Talk to Hiyori or Ren, share photos and hear replies out loud.">
     <title>OpenWaifu</title>
-    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+    <link rel="icon" href="../mobile/mark.svg" type="image/svg+xml">
     <script type="module" src="./src/main.js"></script>
   </head>
   <body id="top" data-skin="carbon">
@@ -32,8 +32,8 @@
       </defs>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
       <symbol id="copy" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="13" height="13" rx="2" />
-        <path d="M4 15a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h7a3 3 0 0 1 2 1" />
+        <rect x="7.5" y="7.5" width="14" height="14" rx="3" />
+        <path d="M17 7.5v-2a3 3 0 0 0-3-3H5.5a3 3 0 0 0-3 3V14a3 3 0 0 0 3 3h2" />
       </symbol>
       <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6" /></symbol>
       <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l12-8Z" /></symbol>
@@ -79,7 +79,7 @@
           <div class="edge-fade"></div>
           <div class="banner">
             <a class="home" href="#top" aria-label="Back to top">
-              <img alt="" width="44" src="/assets/mark.svg">
+              <img alt="" width="44" src="../mobile/mark.svg">
             </a>
             <nav class="nav" aria-label="Main">
               <a href="#tour">App tour</a>
@@ -191,7 +191,7 @@
               </svg>
               <span class="flare" aria-hidden="true"></span>
             </h1>
-            <p class="tagline">Your OpenClaw agent, animated.</p>
+            <p class="tagline">Bring your OpenClaw agent to life!</p>
             <div class="status" role="group" aria-label="App and source code availability">
               <a class="platform" href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md#ios">
                 <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -242,75 +242,16 @@
         <div class="setup-grid">
           <div class="setup-intro">
             <h2 id="setup-title">Install the plugin</h2>
-            <p>
-              Run these commands on the computer that hosts your OpenClaw Gateway.
-              Use the same account and profile as your agent.
-              <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#build-and-install">Read the installation guide</a>.
-            </p>
+            <p>Run this on your OpenClaw computer (Node.js 24+).</p>
           </div>
           <div class="shell" id="npm">
-            <div class="shell-head">
-              <span class="shell-name">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="3" />
-                  <path d="m6 9 3 3-3 3m6 0h5" />
-                </svg>
-                Terminal
-              </span>
-              <div class="switch" hidden role="group" aria-label="Plugin install method">
-                <button type="button" data-method="npm" aria-pressed="true">npm</button>
-                <button type="button" data-method="source" aria-pressed="false">Source</button>
-              </div>
-            </div>
-            <div class="install-path" aria-live="polite">
-              <div data-instructions="source" hidden>
-                <p>
-                  On macOS or Linux, start in the repository root with Node.js 24, npm and stable Rust.
-                  For Windows, follow the <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#from-source">PowerShell instructions</a>.
-                </p>
-                <div class="cmd">
-                  <code>cd plugin &amp;&amp; npm run build &amp;&amp;
-dir=$(mktemp -d) &amp;&amp;
-pkg=$(npm pack --silent --pack-destination "$dir") &amp;&amp;
-openclaw plugins install "$dir/$pkg"</code>
-                  <button type="button" hidden aria-label="Copy source install commands">
-                    <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
-                    <svg class="done" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m4 12 5 5L20 6" />
-                    </svg>
-                  </button>
-                  <span role="status"></span>
-                </div>
-              </div>
-              <div data-instructions="npm">
-                <p>
-                  Use Node.js 24 or later. The <a href="https://www.npmjs.com/package/openwaifu">npm installer</a>
-                  sets up the plugin and keeps the OpenWaifu command on your computer.
-                  Run <code>npx openwaifu</code> for help.
-                </p>
-                <div class="cmd">
-                  <code>npx openwaifu install</code>
-                  <button type="button" hidden aria-label="Copy npm install command">
-                    <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
-                    <svg class="done" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m4 12 5 5L20 6" />
-                    </svg>
-                  </button>
-                  <span role="status"></span>
-                </div>
-              </div>
+            <div class="install-tabs" role="group" aria-label="OpenWaifu installation" hidden>
+              <button type="button" data-method="npm" aria-pressed="true">New install</button>
+              <button type="button" data-method="pair" aria-pressed="false">Already installed</button>
             </div>
             <div class="cmd">
-              <code>openclaw openwaifu doctor</code>
-              <button type="button" hidden aria-label="Copy plugin check command">
-                <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
-                <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
-              </button>
-              <span role="status"></span>
-            </div>
-            <div class="cmd">
-              <code>openclaw openwaifu pair</code>
-              <button type="button" hidden aria-label="Copy pairing command">
+              <code dir="ltr" aria-live="polite" aria-atomic="true">npx openwaifu install</code>
+              <button type="button" hidden aria-label="Copy install command">
                 <svg class="duplicate" aria-hidden="true"><use href="#copy" /></svg>
                 <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
               </button>
@@ -318,37 +259,20 @@ openclaw plugins install "$dir/$pkg"</code>
             </div>
           </div>
           <div class="setup-end">
-            <p>
-              Review the installation prompts. If OpenClaw requests a restart, restart the Gateway.
-              Check the native host with <code>doctor</code>. Run <code>pair</code> if you still need a QR code.
+            <p data-hint="npm" hidden>After setup, choose <strong>Already installed</strong> to pair your phone.</p>
+            <p data-hint="pair" hidden>Swap in your agent ID if needed. Tap <strong>Scan QR code</strong> in the app.</p>
+            <noscript><p>Run <code>openwaifu pair</code> and scan the QR code in the app.</p></noscript>
+            <p class="guides">
+              <a href="https://github.com/strivd/openwaifu/blob/main/plugin/launcher/README.md#guided-installation">Setup guide</a>
+              <a href="https://github.com/strivd/openwaifu/blob/main/plugin/README.md#from-source">Build from source</a>
             </p>
-            <details id="pairing">
-              <summary>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5" />
-                  <path d="M7 7h3v3H7zm7 0h3v3h-3zM7 14h3v3H7zm7 0v3h3" />
-                </svg>
-                Scan with OpenWaifu
-              </summary>
-              <p>
-                Open the app on your phone, choose an avatar and tap <strong>Scan QR code</strong>.
-                Allow camera access when prompted.
-              </p>
-              <p>
-                Scan the entire code and its white border within five minutes. Keep the code private. It
-                grants access to your agent and its tools. Keep your computer awake while you chat.
-              </p>
-            </details>
           </div>
         </div>
       </section>
       <section class="wrap tour" id="tour" aria-labelledby="tour-title">
         <div class="intro" id="features">
-          <h2 id="tour-title">Inside <span data-brand>OpenWaifu</span></h2>
-          <p>
-            See how Hiyori and Ren handle voice, photos and chat. These demos use sample conversations
-            and a simulated camera feed.
-          </p>
+          <h2 id="tour-title">See it in action!</h2>
+          <p>Hold to talk. Let go to hear the reply.</p>
         </div>
         <div class="demo">
           <button type="button" aria-label="Previous feature" hidden>
@@ -359,10 +283,10 @@ openclaw plugins install "$dir/$pkg"</code>
               <span class="footage">
                 <img
                   src="/assets/screens/hiyori.webp"
-                  width="828"
-                  height="1794"
+                  width="768"
+                  height="1664"
                   loading="lazy"
-                  alt="Hiyori in Nightfall with the camera button and message field below.">
+                  alt="Hiyori with the Hold to speak prompt and camera button.">
                 <video muted loop playsinline preload="none" aria-hidden="true"></video>
               </span>
             </a>
@@ -385,25 +309,19 @@ openclaw plugins install "$dir/$pkg"</code>
             href="assets/screens/hiyori.webp"
             data-title="Hiyori"
             data-video="assets/screens/hiyori.mp4"
-            data-alt="Hiyori listens to a question about tonight. Her reply appears word by word as she suggests hot chocolate and a walk by Moon Lake."
+            data-alt="Hiyori listens to a question about tonight. She suggests hot chocolate and a walk to Moon Lake as each word lights up."
           >
-            <h3>Talk to Hiyori</h3>
-            <p>
-              Press and hold the portrait. When “Listening” appears, speak and release to send.
-              You can also type a message.
-            </p>
+            <h3>Plan a night out</h3>
+            <p>Ask Hiyori where to go tonight and watch her light up!</p>
           </a>
           <a
             href="assets/screens/ren.webp"
             data-title="Ren"
             data-video="assets/screens/ren.mp4"
-            data-alt="The camera pans across a city skyline. Asked which colors stand out, Ren replies “Neon red and electric blue.”"
+            data-alt="The camera pans across a city skyline. Asked which colors stand out, Ren replies “Neon red and electric blue!”"
           >
-            <h3>Ask about a photo</h3>
-            <p>
-              Hold the camera button, frame a shot, and ask a question. Release silently to attach the photo
-              and type your question later.
-            </p>
+            <h3>Show Ren your view</h3>
+            <p>Hold the camera button and ask about the shot.</p>
           </a>
           <a
             href="assets/screens/chat.webp"
@@ -411,80 +329,62 @@ openclaw plugins install "$dir/$pkg"</code>
             data-video="assets/screens/chat.mp4"
             data-alt="Scrolling through Chat reveals a packing checklist and a timetable for an evening at Moon Lake."
           >
-            <h3>Read the full answer</h3>
-            <p>
-              Tap Chat to revisit an answer. OpenWaifu keeps tables, checklists, and code readable, even on a
-              small screen.
-            </p>
+            <h3>Pick up the conversation</h3>
+            <p>Tap Chat for the whole plan, right down to the packing list.</p>
           </a>
+          <small>Sample chats and simulated camera view.</small>
         </div>
       </section>
       <section class="wrap split faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">FAQ</h2>
         <div class="answers">
           <details open>
-            <summary>Can I download OpenWaifu?</summary>
+            <summary>How do I get the app?</summary>
             <p>
-              You can <a href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md">build the app for iOS or Android</a> from source.
-              The source includes Hiyori, Ren, six Canvas avatars and two voice presets. Follow the
-              <a href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md#native-speech-setup">NeuTTS setup</a>
-              to bundle offline speech. See the
-              <a href="https://github.com/strivd/openwaifu/blob/main/Assets/Avatars/README.md#redistribution">character credits</a>.
+              <a href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md">Build for iOS or Android</a>
+              with eight avatars and <a href="https://github.com/strivd/openwaifu/blob/main/mobile/README.md#native-speech-setup">offline voices</a>.
             </p>
           </details>
           <details>
-            <summary>Can I add my own character?</summary>
+            <summary>Can I bring my own character?</summary>
             <p>
-              You can preview your own Live2D model in Ren’s slot and rebuild the app. The picker currently
-              has two fixed Live2D slots.
-              <a href="https://github.com/strivd/openwaifu/blob/main/Assets/Avatars/README.md#preview-your-own-live2d-export">Try your own model</a>.
+              Yes! <a href="https://github.com/strivd/openwaifu/blob/main/Assets/Avatars/README.md#preview-your-own-live2d-export">Try your Live2D model</a>
+              in Ren’s slot and rebuild.
+              <a href="https://github.com/strivd/openwaifu/blob/main/Assets/Avatars/README.md#redistribution">Character credits</a>
             </p>
           </details>
           <details>
-            <summary>What if I’m new to OpenClaw?</summary>
+            <summary>New to OpenClaw?</summary>
+            <p>The <a href="#npm">installer</a> walks you through setup. Run <code>openwaifu onboard</code> to resume.</p>
+          </details>
+          <details id="pairing">
+            <summary>How do I pair my phone?</summary>
             <p>
-              With the plugin installed, run
-              <code>openclaw openwaifu onboard</code>
-              to start the OpenClaw setup wizard. It shows a pairing code when you finish.
+              Run <code>openwaifu pair</code>, pick your agent and tap <strong>Scan QR code</strong> in the app.
+              Scan the full code within five minutes. Keep it private!
             </p>
           </details>
           <details>
-            <summary>What if the QR code won’t scan?</summary>
+            <summary>Who can see my chats?</summary>
+            <p>Messages and photos go to your OpenClaw Gateway over encrypted Iroh. Your model provider may also receive them.</p>
+          </details>
+          <details>
+            <summary>Does voice work offline?</summary>
             <p>
-              Widen your terminal so you can see the entire code. On a Mac, run
-              <code>openclaw openwaifu pair --open</code>
-              to open a larger window. Each code works once. A new code replaces the previous one.
+              NeuTTS reads replies on your phone. Dictation may use the cloud.
+              Optional Fish Audio receives reply text and may charge for playback.
             </p>
           </details>
           <details>
-            <summary>Where do my messages and photos go?</summary>
-            <p>
-              They travel over an encrypted Iroh connection to your OpenClaw Gateway. OpenClaw can pass them
-              to your chosen model provider. For photos, choose a model that accepts images.
-            </p>
-          </details>
-          <details>
-            <summary>How does voice work?</summary>
-            <p>
-              Your phone’s speech service handles dictation and may process audio remotely.
-              Speech-enabled builds can read replies on either platform using local voices.
-              If you enable Fish Audio, it receives the reply text and may charge for playback.
-            </p>
-          </details>
-          <details>
-            <summary>What shows up in notifications?</summary>
-            <p>
-              When notifications are enabled, reply previews can travel through the notification relay and
-              push services and appear on your lock screen. Use your phone’s notification settings to control
-              previews.
-            </p>
+            <summary>What about notifications?</summary>
+            <p>Push previews pass through the relay and push providers. Hide lock screen previews in your phone’s settings.</p>
           </details>
         </div>
       </section>
     </main>
     <footer class="wrap">
       <a class="brand" href="#top">
-        <img src="/assets/mark.svg" alt="" width="36" height="36">
+        <img src="../mobile/mark.svg" alt="" width="36" height="36">
         <span data-brand>OpenWaifu</span>
       </a>
       <a class="link" href="#top">
