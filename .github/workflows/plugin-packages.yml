@@ -31,7 +31,8 @@ jobs:
           architecture: ${{ matrix.cpu }}
       - run: rustup toolchain install stable-${{ matrix.rust }} --profile minimal
       - run: rustup default stable-${{ matrix.rust }}
-      - run: npm test
+      - run: node --test "test/*.test.mjs"
+      - run: node ../scripts/build-npm-host.mjs test
       - run: node ../scripts/build-npm-host.mjs
       - run: npm run pack:host -- ${{ matrix.target }}
       - run: npm run pack:plugin

@@ -59,10 +59,14 @@ try {
   const staged = await import(pathToFileURL(join(deep, name, "native.mjs")));
   const executable = join(deep, target.name, "bin", target.executable);
   assert.ok(executable.length > 260);
-  assert.equal(staged.resolveHost(), toNamespacedPath(realpathSync.native(executable)));
+  // Windows may spell the same Temp directory as RUNNER~1 or runneradmin.
+  // Check the long-path prefix separately from the canonical file identity.
+  const stagedHost = staged.resolveHost();
+  assert.equal(stagedHost, toNamespacedPath(stagedHost));
+  assert.equal(realpathSync.native(stagedHost), realpathSync.native(executable));
   assert.match(staged.checkHost(), /native host ready/);
   const stagedState = join(cwd, "staged-profile");
-  await promisify(execFile)(staged.resolveHost(), ["pair", "--agent", "alice"], {
+  await promisify(execFile)(stagedHost, ["pair", "--agent", "alice"], {
     env: { ...env, OPENWAIFU_STATE_DIR: stagedState }, timeout: 10000, windowsHide: true,
   });
   assert.equal(read(join(stagedState, "pending.json")).agentId, "alice");
