@@ -43,7 +43,7 @@ One build serves both characters. Visitors to `openhusbando.app` and `www.openhu
 
 The [Cloudflare Worker](cloudflare/site.mjs) serves the GitHub Pages project at both apex domains. It preserves the visitor’s hostname, serves the built site and forwards video range requests. The notification relay has a separate Worker on `push.openwaifu.app`. The `www` aliases are recognized by the page if configured separately.
 
-The usual Pages deployment updates both sites. Only changes to the proxy require a separate deployment. From `website/`, sign in to the account that manages both zones and run `npx wrangler@4.173.1 deploy --config cloudflare/wrangler.toml`. The [configuration](cloudflare/wrangler.toml) declares both custom domains. Keep those routes separate from the notification relay.
+The usual Pages deployment updates both sites. Only changes to the proxy require a separate deployment. From `website/`, sign in to the account that manages both zones and run `npx wrangler@4.173.1 deploy --config cloudflare/site.toml`. The [configuration](cloudflare/site.toml) declares both custom domains. Keep those routes separate from the notification relay.
 
 Use `?companion=ren` or `?companion=hiyori` to override the initial selection, including in local previews. For example, `/openwaifu/?companion=ren#npm` opens the Ren page with the npm installation tab selected. The app and CLI are named OpenWaifu for both characters.
 
