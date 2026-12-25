@@ -1,0 +1,146 @@
+name: Build signed OpenWaifu apps
+run-name: OpenWaifu ${{ inputs.version }} (${{ inputs.build_number }}) for ${{ inputs.platform }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Build signed applications for
+        type: choice
+        required: true
+        options: [both, android, ios]
+      version:
+        description: Marketing version (for example 1.0.0)
+        type: string
+        required: true
+      build_number:
+        description: New build number (1 to 9999), higher than previously distributed builds
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'strivd/openwaifu' && github.ref == 'refs/heads/main'
+    environment: mobile-release
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(inputs.platform == 'both' && '["android","ios"]' || inputs.platform == 'ios' && '["ios"]' || '["android"]') }}
+    runs-on: ${{ matrix.platform == 'ios' && 'macos-26' || 'ubuntu-24.04' }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version }}
+      BUILD_NUMBER: ${{ inputs.build_number }}
+      OPENWAIFU_APP_ID: com.strivd.openwaifu
+      OPENWAIFU_HOSTED_FIREBASE_PROJECT: ${{ vars.OPENWAIFU_HOSTED_FIREBASE_PROJECT }}
+      BUILD_TOOLS: 35.0.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check release settings and stage the Firebase client
+        env:
+          HAS_MODEL_TOKEN: ${{ secrets.HF_TOKEN != '' }}
+          FIREBASE_CLIENT_BASE64: ${{ secrets[matrix.platform == 'ios' && 'IOS_GOOGLE_SERVICE_INFO_PLIST_BASE64' || 'ANDROID_GOOGLE_SERVICES_JSON_BASE64'] }}
+          SIGNING_CONFIGURED: >-
+            ${{ (matrix.platform == 'android' &&
+            secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' &&
+            secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '') ||
+            (matrix.platform == 'ios' &&
+            secrets.IOS_DISTRIBUTION_P12_BASE64 != '' && secrets.IOS_DISTRIBUTION_P12_PASSWORD != '' &&
+            secrets.IOS_APP_PROFILE_BASE64 != '' && secrets.IOS_EXTENSION_PROFILE_BASE64 != '') }}
+          PLATFORM: ${{ matrix.platform }}
+        run: python3 -B release/release.py "$PLATFORM"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check release helpers and install locked dependencies
+        run: |
+          python3 -B -m unittest discover -s release
+          node ../scripts/check-boundary.mjs
+          npm ci --no-audit --no-fund
+          rustup default stable
+      - name: Prepare the Android toolchain
+        if: matrix.platform == 'android'
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ndk=28.2.13676358
+          sdkmanager "platforms;android-36" "build-tools;$BUILD_TOOLS" "ndk;$ndk" 'cmake;3.22.1'
+          {
+            echo "JAVA_HOME=$JAVA_HOME"
+            echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk"
+            echo "ANDROID_NDK=$ANDROID_HOME/ndk/$ndk"
+          } >> "$GITHUB_ENV"
+          {
+            echo "$JAVA_HOME/bin"
+            echo "$ANDROID_HOME/cmake/3.22.1/bin"
+          } >> "$GITHUB_PATH"
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --version 4.1.2 --locked
+      - name: Prepare the iPhone toolchain
+        if: matrix.platform == 'ios'
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          command -v cmake || brew install cmake
+          command -v ninja || brew install ninja
+          rustup target add aarch64-apple-ios
+      - name: Download the pinned speech model
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: node release/download.mjs
+      - name: Build hosted notifications, avatars, speech and transport
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          OPENWAIFU_IOS_TARGET: device
+          OPENWAIFU_NOTIFICATION_PORTRAITS: '1'
+          OPENWAIFU_APNS: ${{ matrix.platform == 'ios' && 'production' || '' }}
+        run: |
+          npm run native -- "$PLATFORM"
+          node ../scripts/check-boundary.mjs --built
+      - name: Build the Android release without signing keys
+        if: matrix.platform == 'android'
+        run: |
+          python3 -B release/release.py android-version
+          cd android
+          bash ./gradlew --no-daemon :app:assembleRelease
+      - name: Sign and verify the ARM64 APK
+        if: matrix.platform == 'android'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: python3 -B release/release.py sign-android
+      - name: Archive, export and verify the App Store Connect IPA
+        if: matrix.platform == 'ios'
+        env:
+          IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
+          IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
+          IOS_APP_PROFILE_BASE64: ${{ secrets.IOS_APP_PROFILE_BASE64 }}
+          IOS_EXTENSION_PROFILE_BASE64: ${{ secrets.IOS_EXTENSION_PROFILE_BASE64 }}
+        run: python3 -B release/ios.py
+      - name: Save the signed app and SHA-256 checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OpenWaifu-${{ inputs.version }}-${{ inputs.build_number }}-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/signed/*.apk
+            ${{ runner.temp }}/signed/*.ipa
+            ${{ runner.temp }}/signed/*.sha256
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

@@ -10,6 +10,10 @@ npm run build
 
 The web preview shows the pairing page and avatar picker. Scanning, native key storage, notifications and Iroh pairing require the native app. The default app ID is `com.strivd.openwaifu`. A build signed for this ID updates earlier OpenWaifu installs in place. Earlier builds with the `.community` suffix retain separate storage and require fresh pairing in the new app. For a custom reverse-domain ID, set `OPENWAIFU_APP_ID` before the first native sync. Use a fresh generated project when changing identifiers. Leave the ignored native folders out of commits.
 
+## Official release builds
+
+Maintainers can use [the signed mobile release workflow](release/README.md) to build a hosted Android APK and a TestFlight-ready iOS IPA from `main`. The workflow uses the production signing identities, Firebase clients and gated speech model. For a local build, continue below.
+
 ## Native speech setup
 
 Both apps use NeuTTS Mini 1 on the CPU. Hiyori and Ren have separate presets. The six abstract avatars share Ren’s voice. Local replies and the eight prerecorded onboarding previews work offline. The native app keeps its existing PocketVoice bridge name for compatibility.

@@ -6,10 +6,10 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 const revision = '4041ce56190932e061ba9103e3175ddc9f29e868'
-const snapshot = '0d00c58515ae2063ef41a9781a64005a0bab6ed0'
+export const snapshot = '0d00c58515ae2063ef41a9781a64005a0bab6ed0'
 const source = '.cache/neutts'
 const runtime = source + '/runtime'
-const modelFiles = {
+export const modelFiles = {
   'neutts-backbone-q8_0.gguf': '03385d49ed39ff33cb560cb996b4d687c2bd504d9f9cc4bc1e829ee6deb7c119',
   'neutts-decoder-q8_0.gguf': '3d08dd4dc9ba827b15aa14dc6e3f84bf5fee78d72f4e70ceb204090025bdc72d',
   'japanese/COPYING': 'f4eca42ebd930e2c6e57fca58319d989bebcd1510cb7714b149c50f5425135ea',
