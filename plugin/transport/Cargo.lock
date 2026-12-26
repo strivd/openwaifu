@@ -1859,7 +1859,7 @@ name = "openwaifu-iroh"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "base64 0.22.1",
+ "base64 0.23.1",
  "blake3",
  "data-encoding",
  "getrandom 0.4.4",
